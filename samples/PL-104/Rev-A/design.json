@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "part_id": "PL-104",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": -31.0
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Pelat jig bertingkat",
+  "features": [
+    {
+      "id": "BASE",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 160.0,
+        "height": 96.0
+      },
+      "depth": 22.0
+    },
+    {
+      "id": "ROUND",
+      "op": "fillet",
+      "edges": "|Z",
+      "size": 8.0
+    },
+    {
+      "id": "BEVEL",
+      "op": "chamfer",
+      "edges": ">Z",
+      "size": 1.0
+    },
+    {
+      "id": "POCKET",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 78.0,
+        "height": 50.0
+      },
+      "depth": -8.0
+    },
+    {
+      "id": "BORE",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        14.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 28.0,
+      "depth": -14.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    },
+    {
+      "id": "MOUNT",
+      "plane": "XY",
+      "origin": [
+        -62.0,
+        -31.0,
+        22.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 2,
+        "dx": 124.0,
+        "dy": 62.0
+      },
+      "op": "drill",
+      "diameter": 9.0,
+      "depth": -22.0,
+      "recess": "counterbore",
+      "mouth": 16.0,
+      "recess_depth": 8.0
+    },
+    {
+      "id": "LOCATE",
+      "plane": "XY",
+      "origin": [
+        -62.0,
+        0.0,
+        22.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 1,
+        "dx": 124.0,
+        "dy": 0.0
+      },
+      "op": "drill",
+      "diameter": 6.0,
+      "depth": -15.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

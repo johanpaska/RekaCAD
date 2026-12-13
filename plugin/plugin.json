@@ -1,0 +1,16 @@
+{
+  "name": "rekacad",
+  "displayName": "RekaCAD",
+  "description": "Build and inspect local CAD parts with ordered features, draft orthographic PDF/DXF, STEP and interactive previews. Requires RekaCAD 0.4.",
+  "version": "0.4.0",
+  "author": {
+    "name": "Johan Paska",
+    "url": "https://github.com/johanpaska"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Buat dudukan siku berusuk dengan dua slot dan tampilkan preview 3D",
+    "Rancang poros bertingkat dari tabel panjang dan diameter saya",
+    "Periksa gambar pelat sebelum membuat gambar A3"
+  ]
+}

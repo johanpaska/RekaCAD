@@ -1,0 +1,18 @@
+{
+  "fixture": "synthetic",
+  "family": "hub_flange",
+  "status": "NEEDS_INPUT",
+  "observations": [
+    {"field":"units","value":null,"status":"missing"},
+    {"field":"base.diameter","value":150,"source":"A/front/outer","raw":"Ø150","status":"read"},
+    {"field":"base.thickness","value":16,"source":"A/side/base","raw":"16","status":"read"},
+    {"field":"hub.diameter","value":80,"source":"A/front/hub","raw":"Ø80","status":"read"},
+    {"field":"total_height","value":28,"source":"A/side/overall","raw":"28","status":"read"},
+    {"field":"bore.diameter","value":50,"source":"A/front/center","raw":"Ø50 THRU","status":"read"},
+    {"field":"bore.through","value":true,"source":"A/front/center","raw":"Ø50 THRU","status":"read"},
+    {"field":"pattern.count","value":6,"source":"A/front/ring","raw":"6×Ø12 EQ SP","status":"read"},
+    {"field":"pattern.diameter","value":12,"source":"A/front/ring","raw":"6×Ø12 EQ SP","status":"read"},
+    {"field":"pattern.pcd","value":null,"source":"A/front/ring","raw":"PCD 11?","alternatives":[114,119],"status":"ambiguous"},
+    {"field":"pattern.through","value":null,"status":"missing"}
+  ]
+}

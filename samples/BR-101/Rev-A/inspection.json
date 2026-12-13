@@ -1,0 +1,116 @@
+{
+  "size_mm": [
+    120.0,
+    80.0,
+    76.0
+  ],
+  "expected_volume_mm3": 199670.30124988916,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BASE": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 115200.0
+    },
+    "CORNERS": {
+      "operation": "fillet",
+      "count": 4,
+      "volume_delta_mm3": -370.83197364921216
+    },
+    "WEB": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 73727.99999999994
+    },
+    "LEFT": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 11024.000000000146
+    },
+    "RIGHT": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 11023.999999999913
+    },
+    "SLOTS": {
+      "operation": "cut",
+      "count": 2,
+      "volume_delta_mm3": -7164.955592153943
+    },
+    "MOUNT": {
+      "operation": "drill",
+      "count": 1,
+      "volume_delta_mm3": -3769.9111843076826
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 43400.06395679467,
+  "centroid_mm": [
+    -2.4293429091378023e-14,
+    11.95824174356731,
+    21.852737568615883
+  ],
+  "faces": 30,
+  "features_mm": {},
+  "measured_mm": [
+    120.0,
+    80.0,
+    76.0
+  ],
+  "volume_mm3": 199670.30124988587,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "views": {
+    "DEPAN": {
+      "width": 120.0000002,
+      "height": 76.0000001,
+      "hidden": 38
+    },
+    "ATAS": {
+      "width": 120.0,
+      "height": 80.0,
+      "hidden": 34
+    },
+    "KANAN": {
+      "width": 80.0000002,
+      "height": 76.0000001,
+      "hidden": 60
+    },
+    "ISOMETRI": {
+      "width": 136.45079348883237,
+      "height": 136.14479601589326,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "MOUNT": {
+      "verified_top_rims": false
+    }
+  },
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

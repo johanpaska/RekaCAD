@@ -1,0 +1,101 @@
+{
+  "size_mm": [
+    136.0,
+    48.0,
+    48.0
+  ],
+  "expected_volume_mm3": 111925.44898427094,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BODY": {
+      "operation": "revolve",
+      "count": 1,
+      "volume_delta_mm3": 114124.6363269564
+    },
+    "RELIEF": {
+      "operation": "groove",
+      "count": 1,
+      "volume_delta_mm3": -414.6902302738454
+    },
+    "KEY": {
+      "operation": "cut",
+      "count": 1,
+      "volume_delta_mm3": -1111.167561878101
+    },
+    "CROSS": {
+      "operation": "drill",
+      "count": 1,
+      "volume_delta_mm3": -673.3295505335118
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 18029.815852219603,
+  "centroid_mm": [
+    70.10396787927591,
+    1.0351624314345294e-06,
+    -0.1282437513070493
+  ],
+  "faces": 21,
+  "features_mm": {},
+  "measured_mm": [
+    136.0,
+    48.0,
+    48.0
+  ],
+  "volume_mm3": 111925.4517188181,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "views": {
+    "DEPAN": {
+      "width": 136.0000002,
+      "height": 48.0000002,
+      "hidden": 54
+    },
+    "ATAS": {
+      "width": 136.0000002,
+      "height": 48.00000020000003,
+      "hidden": 35
+    },
+    "KANAN": {
+      "width": 48.0,
+      "height": 48.0,
+      "hidden": 26
+    },
+    "ISOMETRI": {
+      "width": 113.13708498984762,
+      "height": 78.94453771942626,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "CROSS": {
+      "verified_top_rims": false
+    }
+  },
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

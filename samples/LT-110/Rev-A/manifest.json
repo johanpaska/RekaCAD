@@ -1,0 +1,29 @@
+{
+  "part_id": "LT-110",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "e4e72863ec6082f78f96672b8a7b9328942032ec00099ab528e251d96e00e9c2",
+  "request_id": "first",
+  "request_hash": "eab38f3fd0ee6d6f80b4f70cfadb1290565ed506531c8c883a524e08c5bb67bf",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    120.0000002,
+    80.0000002,
+    65.00000019999999
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "5c9376665766368f1471c4bc558728b01233d1f4b59f17a81b85235919ca0937",
+    "drawing.dxf": "1a2c5705c98cb0ae128d55678dee84e00ed52bc562edc052b756e136d46c1074",
+    "drawing.pdf": "77437923588f35e4a4a23eb5cb8f9b58fd3f51143fd05aed61c3e8efc3381589",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "593a5d019804e7ecb56b273dbae1ce4f7838f32a986ecf989d44e0b24cc06fd6",
+    "model.glb": "bb3f610cf26440377bdf6a77e4c090a01b42ae4c646e74dcb74aa2b32c0ea0b6",
+    "model.step": "a9567aa7349fde296f55b2b59e7b2429aadc7e38da87cffe9c81069daa976e36",
+    "model.stl": "aee29fa6d8ffc6fea85caf4880985aac1885d83feea56efab9e21a80bdbfa673",
+    "preview.html": "eed5d0e323ee95eef6f5f95d70169c6c2a51c6ea1c6b0f9a397b39e82bdb49c8"
+  }
+}

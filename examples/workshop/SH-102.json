@@ -1,0 +1,132 @@
+{
+  "request_id": "first",
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "SH-102",
+    "revision": "A",
+    "units": "mm",
+    "family": "feature_part",
+    "title": "Poros bertingkat",
+    "features": [
+      {
+        "id": "BODY",
+        "op": "revolve",
+        "axis": "X",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            32,
+            12
+          ],
+          [
+            32,
+            18
+          ],
+          [
+            60,
+            18
+          ],
+          [
+            60,
+            24
+          ],
+          [
+            76,
+            24
+          ],
+          [
+            76,
+            15
+          ],
+          [
+            134,
+            15
+          ],
+          [
+            136,
+            13
+          ],
+          [
+            136,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "RELIEF",
+        "op": "groove",
+        "axis": "X",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "points": [
+          [
+            23,
+            10
+          ],
+          [
+            23,
+            14
+          ],
+          [
+            26,
+            14
+          ],
+          [
+            26,
+            10
+          ]
+        ]
+      },
+      {
+        "id": "KEY",
+        "op": "cut",
+        "profile": {
+          "kind": "slot",
+          "length": 38,
+          "width": 8
+        },
+        "plane": "XY",
+        "origin": [
+          105,
+          0,
+          15
+        ],
+        "depth": -4
+      },
+      {
+        "op": "drill",
+        "id": "CROSS",
+        "origin": [
+          14,
+          12,
+          0
+        ],
+        "depth": 24,
+        "diameter": 6,
+        "plane": "XZ"
+      }
+    ],
+    "sheet": {
+      "projection": "third_angle"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+  [ok]    rekacad
+          ✔ skills      : 1 installed (rekacad)
+          ✔ mcpServers  : 1 installed (rekacad)
+          Installed to PROJECT/output/plugin-profile/.gemini/config/plugins/rekacad
+[
+  {
+    "name": "rekacad",
+    "enabled": true,
+    "version": "0.2.0",
+    "source": "antigravity",
+    "path": "PROJECT/output/plugin-profile/.gemini/config/plugins/rekacad",
+    "skills": [
+      "rekacad"
+    ],
+    "mcpServers": [
+      "rekacad"
+    ]
+  }
+]
+Uninstalled plugin "rekacad"

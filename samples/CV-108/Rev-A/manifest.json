@@ -1,0 +1,29 @@
+{
+  "part_id": "CV-108",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "b42d58d9adaece0b658cd7a60d332f440f69b73260dfa140afb1bc12f98e46a9",
+  "request_id": "first",
+  "request_hash": "dd2a3cf66957003d4611d2dbe2681010d163c746cf3126522e85e89edde59323",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    128.0,
+    128.0,
+    28.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "31f4f9e45d8c5eec37fc5de6b61160da74a3e23b594f8f5319fc30ba464b42ef",
+    "drawing.dxf": "4180cdf51b24b62a6c694c86982e30d7bbf3b7e51d242698a8df4201df30eee0",
+    "drawing.pdf": "db33bcb64f85be7449183d3ab912beb29bd5fff32384575e9512d25413ca3e02",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "e662d43db1bf600644428709bc01c57bc0ce5c3f57ce4cac548a62bb44d3c87b",
+    "model.glb": "2fb34bd1754aa7c4a2de6ff544fc6f6207c8a05f84a4300de8e4b18d7d61a8f2",
+    "model.step": "0186ca28db006ece11fda14c86ee16016fedd577b4f35fa49eca64f6ac2ecec2",
+    "model.stl": "2d1d565bd85872aec22643605d0c37d5ba407e477294f845fa674f8eeec1f663",
+    "preview.html": "656b1a596d8fd9544dbbc0978b92b339290d05c2ccf3ca399052f5c6c41a6d6b"
+  }
+}

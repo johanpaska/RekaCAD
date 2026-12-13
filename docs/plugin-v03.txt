@@ -1,0 +1,5 @@
+Validating rekacad (plugin/plugin.json)
+
+  skills 1 · agents 0 · rules 0 · hooks 0 · mcpServers 1 · sidecars 0
+
+✔ Validation passed

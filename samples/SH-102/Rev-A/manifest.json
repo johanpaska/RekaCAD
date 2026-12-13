@@ -1,0 +1,29 @@
+{
+  "part_id": "SH-102",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "1da5e6ba07584dda43e9d67a37a0613d28f2a6de627f7fff19993809e4c87caa",
+  "request_id": "first",
+  "request_hash": "69a9950350c9308488426b70537f5d195ed9a3c74e29fd082225ce3f93341022",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    136.0,
+    48.0,
+    48.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "3f0ff8a5b7f0f515c5d29faf7d833e70fba57e5091c30ab76b24a3c07977291c",
+    "drawing.dxf": "2e029897e42a885c7f383f80501ab583842d22e5a40422862a93b4b4714d6431",
+    "drawing.pdf": "8170ac4a1241d4470dff984e364c8842380cea09c7fa4c1bf1bf4fd7e415a14c",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "68d8fc3cd5449112346ef1e85c9748801046f72b7c311459ffdc60175321dce0",
+    "model.glb": "603ad3fdaa245c76dd65a0408943d54021ef156ac0a12ceecd360f747f8f1257",
+    "model.step": "8229b554813ec097b0d90523c5f5c9102a433b9bf4c770c02361d342248d2b00",
+    "model.stl": "80cb19f22ae046e6d6424dcc09d10cea144bdb20b37c5f4098027f84c6e2d78e",
+    "preview.html": "42f65c60eb36e545e99ba7cd69376d806d2bf2b4e9239eb79c06a2bc76329a1d"
+  }
+}

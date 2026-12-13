@@ -1,0 +1,29 @@
+{
+  "part_id": "SW-111",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "00da1a4192879f561be9fc9d16fce15bd4c7394857f927566acd363b273c8e4e",
+  "request_id": "first",
+  "request_hash": "810b9cf0b94cb2e9c3ebb8b70f38d171b759852a86053438875db38bb75c6028",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    114.0,
+    14.0,
+    67.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "6484cac10481b5436367c556d5f339f035a4b2ea912dbeda4f8929cb0d06f8d3",
+    "drawing.dxf": "6a064e08c81497e2ce899afb5f1259a5cfe869881e39b31570fbc6b68bae87d0",
+    "drawing.pdf": "41837470ed7f03afe18a0afc7db8309a36151ab1ee469178771cf2f79b2212d9",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "50fb4a78df7b72cabf62da6b134701d3b3c9fcd45087366fd904d689b8095b6c",
+    "model.glb": "a77cc015255ba002dcbe8a9c1bc2fbdf58f3f4cbe75a6bce1123615c915f7556",
+    "model.step": "1abc8341351890901d041cd2cc04acbeb10e03b714e23363a81f0ac0a3e16a64",
+    "model.stl": "9dc92b4f4576fa4f4e66c4fe2bd7352b162bf0a990b8360b5f2ad7f2920b82e5",
+    "preview.html": "bb1326811e24040b222423e7f5ca6a64fcdd1bf7bd62ef0f79c97c34bcab2045"
+  }
+}

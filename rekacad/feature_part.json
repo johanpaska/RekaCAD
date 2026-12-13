@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "part_id": "BR-101",
+  "revision": "A",
+  "units": "mm",
+  "family": "feature_part",
+  "title": "Dudukan siku berusuk",
+  "features": [
+    {
+      "id": "BASE",
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 120,
+        "height": 80
+      },
+      "plane": "XY",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "depth": 12
+    },
+    {
+      "id": "CORNERS",
+      "op": "fillet",
+      "edges": "|Z",
+      "size": 6
+    },
+    {
+      "id": "WEB",
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 96,
+        "height": 12
+      },
+      "plane": "XY",
+      "origin": [
+        0,
+        31,
+        12
+      ],
+      "depth": 64
+    },
+    {
+      "id": "LEFT",
+      "op": "add",
+      "profile": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            53,
+            0
+          ],
+          [
+            53,
+            52
+          ]
+        ]
+      },
+      "plane": "YZ",
+      "origin": [
+        -33,
+        -28,
+        12
+      ],
+      "depth": 8
+    },
+    {
+      "id": "RIGHT",
+      "op": "add",
+      "profile": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            53,
+            0
+          ],
+          [
+            53,
+            52
+          ]
+        ]
+      },
+      "plane": "YZ",
+      "origin": [
+        25,
+        -28,
+        12
+      ],
+      "depth": 8
+    },
+    {
+      "id": "SLOTS",
+      "op": "cut",
+      "profile": {
+        "kind": "slot",
+        "length": 32,
+        "width": 10
+      },
+      "plane": "XY",
+      "origin": [
+        -46,
+        -8,
+        0
+      ],
+      "depth": 12,
+      "angle": 90,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 1,
+        "dx": 92,
+        "dy": 0
+      }
+    },
+    {
+      "op": "drill",
+      "id": "MOUNT",
+      "origin": [
+        0,
+        37,
+        46
+      ],
+      "depth": 12,
+      "diameter": 20,
+      "plane": "XZ"
+    }
+  ],
+  "sheet": {}
+}

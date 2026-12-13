@@ -1,0 +1,29 @@
+{
+  "part_id": "RC-001",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "eb4b010089ee454cdb3535c0f67056e791d682eb7073bc08e31db1f6c8b80794",
+  "request_id": "demo-a",
+  "request_hash": "626849b98fdb09db3fe6d5c6eb807d1d049ee497f3d1fef533421244f27ead92",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    150.0,
+    150.0,
+    28.0
+  ],
+  "mass_kg": 0.7485120957331461,
+  "checksums": {
+    "design.json": "df5d7d2455303e5274d503528217a2ddb26db5e02d48bcfa34826a342dd9e6de",
+    "drawing.dxf": "e9d588300014cbdbd935b8717aa6e04560c67b1bf454b51f168abc43f4812f43",
+    "drawing.pdf": "6a9d773169e99dd1ae0334eeb8f22e4c974873ae0741c254cea54bff149c6b76",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "da536b8189ef4c6f6099d3cd24ed73f3980131e1b34a2db1e3052211774007b5",
+    "model.glb": "859701b82d637b8e4c65c3c5343f5d4196e0fea403d234ae378d02804ffb0efb",
+    "model.step": "db2e98ca203888e12973af4345ecdc0f3eee86d966ec4a1c5d47bde9b914ec06",
+    "model.stl": "2d90e1befff60662f2818b9d53c41603be83a7998eb1490c66a5a1375c7229e9",
+    "preview.html": "662f13e5ad0187db9c04213ba9f88e6548c0d5a37d6b4f2676d1d3c1a04601d4"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "request_id": "first",
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "PU-105",
+    "revision": "A",
+    "units": "mm",
+    "family": "feature_part",
+    "title": "Puli alur ganda",
+    "features": [
+      {
+        "id": "BODY",
+        "op": "revolve",
+        "axis": "X",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "points": [
+          [
+            -24,
+            10
+          ],
+          [
+            -24,
+            18
+          ],
+          [
+            -18,
+            18
+          ],
+          [
+            -18,
+            52
+          ],
+          [
+            -13,
+            52
+          ],
+          [
+            -10,
+            42
+          ],
+          [
+            -6,
+            42
+          ],
+          [
+            -3,
+            52
+          ],
+          [
+            3,
+            52
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            10,
+            42
+          ],
+          [
+            13,
+            52
+          ],
+          [
+            18,
+            52
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            24,
+            18
+          ],
+          [
+            24,
+            10
+          ]
+        ]
+      },
+      {
+        "op": "drill",
+        "id": "LIGHT",
+        "origin": [
+          -18,
+          0,
+          0
+        ],
+        "depth": 36,
+        "diameter": 14,
+        "plane": "YZ",
+        "pattern": {
+          "kind": "polar",
+          "radius": 30,
+          "count": 6
+        }
+      },
+      {
+        "id": "KEY",
+        "op": "cut",
+        "profile": {
+          "kind": "rect",
+          "width": 6,
+          "height": 5
+        },
+        "plane": "YZ",
+        "origin": [
+          -24,
+          0,
+          10
+        ],
+        "depth": 48
+      }
+    ],
+    "sheet": {
+      "section_y": 0
+    }
+  }
+}

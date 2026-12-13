@@ -1,0 +1,146 @@
+{
+  "size_mm": [
+    150.0,
+    150.0,
+    28.0
+  ],
+  "centers_mm": [
+    [
+      57.0,
+      0.0
+    ],
+    [
+      28.500000000000007,
+      49.363448015713
+    ],
+    [
+      -28.499999999999986,
+      49.363448015713004
+    ],
+    [
+      -57.0,
+      6.980486755139913e-15
+    ],
+    [
+      -28.500000000000025,
+      -49.36344801571299
+    ],
+    [
+      28.500000000000007,
+      -49.363448015713
+    ]
+  ],
+  "clearance_mm": {
+    "outside": 12.0,
+    "hub": 11.0,
+    "bore": 15.0,
+    "between": 44.99999999999999
+  },
+  "expected_volume_mm3": 277226.7021233777,
+  "section_area_mm2": 1575.9999999999995,
+  "features_mm": {
+    "H1.1": {
+      "center": [
+        56.9999999999996,
+        1.5528149685460938e-16
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "H1.2": {
+      "center": [
+        28.499999999999602,
+        49.363448015713
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "H1.3": {
+      "center": [
+        -28.500000000000394,
+        49.363448015713
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "H1.4": {
+      "center": [
+        -57.00000000000039,
+        7.112638605648253e-15
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "H1.5": {
+      "center": [
+        -28.500000000000394,
+        -49.36344801571
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "H1.6": {
+      "center": [
+        28.499999999999602,
+        -49.36344801571
+      ],
+      "diameter": 12.0,
+      "height": 16.0
+    },
+    "BORE": {
+      "center": [
+        -1.652011860642233e-12,
+        8.400848147119805e-16
+      ],
+      "diameter": 50.0,
+      "height": 28.0
+    },
+    "HUB": {
+      "center": [
+        2.6432189770275727e-12,
+        -5.967448757360217e-16
+      ],
+      "diameter": 80.0,
+      "height": 12.0
+    },
+    "BASE": {
+      "center": [
+        4.945377440890297e-12,
+        -1.261213355974178e-15
+      ],
+      "diameter": 150.0,
+      "height": 16.0
+    }
+  },
+  "measured_mm": [
+    150.0,
+    150.0,
+    28.0
+  ],
+  "volume_mm3": 277226.7021233875,
+  "mass_kg": 0.7485120957331461,
+  "density_source": "assumption",
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

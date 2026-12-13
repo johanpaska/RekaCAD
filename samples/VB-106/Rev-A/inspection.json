@@ -1,0 +1,91 @@
+{
+  "size_mm": [
+    90.0,
+    64.0,
+    56.0
+  ],
+  "expected_volume_mm3": 270735.045251888,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BODY": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 282560.0
+    },
+    "FIX": {
+      "operation": "drill",
+      "count": 4,
+      "volume_delta_mm3": -11824.95474811201
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 33941.270997985426,
+  "centroid_mm": [
+    3.7109433554335163e-13,
+    2.1835797268225387e-17,
+    25.037830545539844
+  ],
+  "faces": 17,
+  "features_mm": {},
+  "measured_mm": [
+    90.0,
+    64.0,
+    56.0
+  ],
+  "volume_mm3": 270735.0452518871,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "views": {
+    "DEPAN": {
+      "width": 90.0,
+      "height": 56.0000002,
+      "hidden": 47
+    },
+    "ATAS": {
+      "width": 90.0,
+      "height": 64.0,
+      "hidden": 8
+    },
+    "KANAN": {
+      "width": 64.0,
+      "height": 56.0000002,
+      "hidden": 67
+    },
+    "ISOMETRI": {
+      "width": 108.89444430272833,
+      "height": 108.59404526338759,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "FIX": {
+      "verified_top_rims": false
+    }
+  },
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

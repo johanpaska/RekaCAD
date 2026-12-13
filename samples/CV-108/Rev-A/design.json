@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "part_id": "CV-108",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A4",
+    "projection": "third_angle",
+    "scale": "auto",
+    "section_y": 0.0
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Tutup inspeksi",
+  "features": [
+    {
+      "id": "BASE",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "circle",
+        "diameter": 128.0
+      },
+      "depth": 10.0
+    },
+    {
+      "id": "BOSS",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "circle",
+        "diameter": 72.0
+      },
+      "depth": 18.0
+    },
+    {
+      "id": "TOP",
+      "op": "fillet",
+      "edges": ">Z",
+      "size": 4.0
+    },
+    {
+      "id": "RECESS",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 50.0,
+      "depth": 20.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    },
+    {
+      "id": "FIX",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "polar",
+        "radius": 53.0,
+        "count": 8,
+        "start_deg": 0
+      },
+      "op": "drill",
+      "diameter": 8.0,
+      "depth": -10.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

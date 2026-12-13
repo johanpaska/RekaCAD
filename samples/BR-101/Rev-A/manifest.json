@@ -1,0 +1,29 @@
+{
+  "part_id": "BR-101",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "13b33da181cbaceab607a6e873423494d0891921de76a46bf3321de2a0d90caa",
+  "request_id": "first",
+  "request_hash": "d36a4161abe26d9e8cc9ee5d68e86e31e49eb7ee2f1b050531755cf5174b494b",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    120.0,
+    80.0,
+    76.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "3b91d2b77ca8dc0b27487256aed01ac9c6b095de5d72aaf88f2cf55d7622d9c6",
+    "drawing.dxf": "1e9c97be1dd724de7ff7a344c8176699c1042580ac545519cdab1da74324f7bd",
+    "drawing.pdf": "1fb8b329ffcefa23328b3216c0e330cb27ab4a14847d6791d8f1b9666635ef3f",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "1e9b1a0f416ec59f6de44c8e16541d567d49caa966cb98cdeeaf5ec05cd37fcc",
+    "model.glb": "6ed929dce9a00476e6f25b5b70e2cc61ebac3355b2e12d58d4c3186a77dc2a81",
+    "model.step": "960343e3f0a62a9f56773f38a38406ff8aa78869cbd48a0469662dd8dd59e3dd",
+    "model.stl": "745c9dd77f1eafe2d83ff02a73c23a598b5c6a9f39e8b64ff4d1bd6185dc47ba",
+    "preview.html": "c5597caa2cb14ebbd0b80b3b6fc511b940648dd75828efdfc44b31e4814dc906"
+  }
+}

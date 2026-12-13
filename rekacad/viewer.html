@@ -1,0 +1,22 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>@PART · Rev @REV | RekaCAD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#eef2f5;color:#152d40;font:14px "Trebuchet MS",sans-serif}
+header,footer,nav{display:flex;align-items:center;gap:14px}header,footer{padding:17px 4vw;background:#fcfdfe;border-block:1px solid #d1dce4}
+b{font-size:21px;letter-spacing:-1px}i{color:#007b76;font-style:normal}small,span{font:12px monospace;letter-spacing:.6px}span{margin-left:auto}strong{border:1px solid #b67728;color:#885214;background:#fff6de;font: bold 11px monospace;letter-spacing:1px;padding:5px 9px}
+main{position:relative;min-height:0;background:radial-gradient(#cbd6dd .7px,transparent 1px) 0 0/20px 20px}canvas{position:absolute;inset:0}
+section{position:absolute;left:4vw;top:5%;pointer-events:none}h1{margin:0 0 7px;letter-spacing:-1px;font-size:clamp(20px,3vw,32px)}nav{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:5px;background:white;box-shadow:0 4px 18px #18375020;gap:2px;border:1px solid #cbd6dd;border-radius:10px}
+button{border:none;background:white;color:#243e51;border-radius:6px;cursor:pointer;padding:10px clamp(6px,1vw,16px);font:inherit}button:hover{background:#edf4f4}button[aria-pressed=true]{background:#006d69;color:white}
+@media(max-width:650px){footer{font-size:12px;justify-content:center}footer span{display:none}button{font-size:12px}header{gap:8px}}
+aside{position:absolute;right:4vw;top:5%;background:#fcfdfeee;border:1px solid #cbd6dd;border-radius:9px;padding:9px 12px;font-size:13px;box-shadow:0 4px 18px #18375010}
+aside select{font:inherit;color:#006d69;border:none;background:transparent;font-weight:bold}aside label+label{margin-left:12px}input{accent-color:#006d69;vertical-align:middle}aside div{margin-top:12px}aside output{display:inline-block;min-width:80px;text-align:right;font:12px monospace}input[type=range]{width:125px}a{color:#006d69;font-weight:bold;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:760px){section{top:3%;right:4vw}aside{top:auto;bottom:13%;right:50%;transform:translateX(50%);white-space:nowrap}footer{gap:9px}footer em{display:none}h1{font-size:18px}}
+@media(max-height:540px){section small{display:none}section h1{font-size:15px}aside{top:3%;bottom:auto;right:2%;transform:none}header,footer{padding-block:6px}nav{bottom:1%}}
+</style>
+<header><b>Reka<i>CAD</i></b><span>@PART / REV @REV</span><strong>DRAFT</strong></header>
+<main><canvas aria-label="Model 3D"></canvas><section><h1>@TYPE</h1><small>@SIZE mm &nbsp; · &nbsp; @HOLES</small></section>
+<aside><label>Irisan <select aria-label="Sumbu irisan"><option value="">Nonaktif</option><option>X</option><option>Y</option><option>Z</option></select></label><label><input type="checkbox" checked> Garis tepi</label><div hidden><input type="range" aria-label="Posisi irisan" min="-99" max="99" value="0"><output></output></div></aside>
+<nav><button>Depan</button><button>Atas</button><button>Samping</button><button aria-label="Perkecil">−</button><button aria-label="Perbesar">+</button><button>Reset</button></nav></main>
+<footer><em>Seret untuk memutar · Gulir untuk zoom</em><a href="model.step" download>STEP</a><a href="model.glb" download>GLB</a>@DRAWING<span>GLB &nbsp; / &nbsp; PROYEKSI ORTOGRAFIK</span></footer>
+<script id="data" type="application/octet-stream">@DATA</script>
+<script>@SCRIPT</script></html>

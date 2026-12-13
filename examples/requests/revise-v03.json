@@ -1,0 +1,12 @@
+{
+  "part_id": "RC-001",
+  "base_hash": "bd50bc1664bef1d3d8e20a4c3b913ce290b37aefa4ac715fb759839167a669dc",
+  "patch": [
+    {
+      "op": "replace",
+      "path": "/pattern/pcd",
+      "value": 120
+    }
+  ],
+  "request_id": "demo-b"
+}

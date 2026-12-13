@@ -1,0 +1,70 @@
+{
+  "request_id": "first",
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "BU-103",
+    "revision": "A",
+    "units": "mm",
+    "family": "feature_part",
+    "title": "Bushing berflens",
+    "features": [
+      {
+        "id": "BODY",
+        "op": "revolve",
+        "axis": "Z",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "points": [
+          [
+            0,
+            12
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            38,
+            20
+          ],
+          [
+            38,
+            32
+          ],
+          [
+            48,
+            32
+          ],
+          [
+            48,
+            12
+          ]
+        ]
+      },
+      {
+        "op": "drill",
+        "id": "BOLTS",
+        "origin": [
+          0,
+          0,
+          48
+        ],
+        "depth": -10,
+        "diameter": 6,
+        "plane": "XY",
+        "pattern": {
+          "kind": "polar",
+          "radius": 26,
+          "count": 6
+        }
+      }
+    ],
+    "sheet": {
+      "size": "A4",
+      "section_y": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "part_id": "VB-106",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "bb74f61fb14b3ff5c3bb034737313357ab69d7786157c799a6bfdf9d75bf80a9",
+  "request_id": "first",
+  "request_hash": "8cae294ed1dc4f31721990114306664d56313fc23cd1c8285618ce9cea579d27",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    90.0,
+    64.0,
+    56.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "66f760b0087eef2e068d5439d7ae15ccedba55fea3176ac9229630a5f74fd647",
+    "drawing.dxf": "d6e6dc7c2682b62cba0a1bd58aac230e287d2ef61d0f42c8e596039e0f6e0e0b",
+    "drawing.pdf": "a532b06bf8fd1d8b3496fb6becca8adcb710f64a01cb06808618caac1d552078",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "f96ee93efb2c2d4be6d977089661ab2fdab2352d91590e2862612cb144922f3e",
+    "model.glb": "b4e63e49501c71247a73e25920594e8fad47ac10fb2f22d57e2a76f74a5024d2",
+    "model.step": "9758d2441df56de21ca511d498c778b653b42c05e4ead7cd41430a71198e6796",
+    "model.stl": "76a9ba8258bbede107ea5c28ce5d5c928ca9b01ba9902f259a1956d20340fa25",
+    "preview.html": "e957bb9216bc532e3a4ee16501b10f67c2f86c8d46ff7c55ec06c12637046b8f"
+  }
+}

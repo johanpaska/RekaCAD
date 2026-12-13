@@ -1,0 +1,98 @@
+{
+  "size_mm": [
+    120.0000002,
+    80.0000002,
+    65.00000019999999
+  ],
+  "expected_volume_mm3": 352274.6927623995,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BODY": {
+      "operation": "loft",
+      "count": 1,
+      "volume_delta_mm3": 381680.0
+    },
+    "BORE": {
+      "operation": "drill",
+      "count": 1,
+      "volume_delta_mm3": -29405.3072376005
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 37704.46192866839,
+  "centroid_mm": [
+    4.247413577784333,
+    3.319733975458948e-15,
+    25.719685142286597
+  ],
+  "faces": 7,
+  "features_mm": {},
+  "measured_mm": [
+    120.0000002,
+    80.0000002,
+    65.00000019999999
+  ],
+  "volume_mm3": 352274.69276240113,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "section_area_mm2": 4419.999999999998,
+  "views": {
+    "DEPAN": {
+      "width": 120.0000002,
+      "height": 65.00000019999999,
+      "hidden": 10
+    },
+    "ATAS": {
+      "width": 120.0000002,
+      "height": 80.0000002,
+      "hidden": 1
+    },
+    "KANAN": {
+      "width": 80.0000002,
+      "height": 65.00000019999999,
+      "hidden": 12
+    },
+    "A-A": {
+      "width": 120.0000002,
+      "height": 65.00000019999999,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "BORE": {
+      "verified_top_rims": true,
+      "centers_mm": [
+        [
+          12.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

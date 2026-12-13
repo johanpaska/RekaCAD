@@ -1,0 +1,113 @@
+{
+  "request_id": "first",
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "PL-104",
+    "revision": "A",
+    "units": "mm",
+    "family": "feature_part",
+    "title": "Pelat jig bertingkat",
+    "features": [
+      {
+        "id": "BASE",
+        "op": "add",
+        "profile": {
+          "kind": "rect",
+          "width": 160,
+          "height": 96
+        },
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "depth": 22
+      },
+      {
+        "id": "ROUND",
+        "op": "fillet",
+        "edges": "|Z",
+        "size": 8
+      },
+      {
+        "id": "BEVEL",
+        "op": "chamfer",
+        "edges": ">Z",
+        "size": 1
+      },
+      {
+        "id": "POCKET",
+        "op": "cut",
+        "profile": {
+          "kind": "rect",
+          "width": 78,
+          "height": 50
+        },
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          22
+        ],
+        "depth": -8
+      },
+      {
+        "op": "drill",
+        "id": "BORE",
+        "origin": [
+          0,
+          0,
+          14
+        ],
+        "depth": -14,
+        "diameter": 28,
+        "plane": "XY"
+      },
+      {
+        "op": "drill",
+        "id": "MOUNT",
+        "origin": [
+          -62,
+          -31,
+          22
+        ],
+        "depth": -22,
+        "diameter": 9,
+        "plane": "XY",
+        "pattern": {
+          "kind": "grid",
+          "nx": 2,
+          "ny": 2,
+          "dx": 124,
+          "dy": 62
+        },
+        "recess": "counterbore",
+        "mouth": 16,
+        "recess_depth": 8
+      },
+      {
+        "op": "drill",
+        "id": "LOCATE",
+        "origin": [
+          -62,
+          0,
+          22
+        ],
+        "depth": -15,
+        "diameter": 6,
+        "plane": "XY",
+        "pattern": {
+          "kind": "grid",
+          "nx": 2,
+          "ny": 1,
+          "dx": 124,
+          "dy": 0
+        }
+      }
+    ],
+    "sheet": {
+      "section_y": -31
+    }
+  }
+}

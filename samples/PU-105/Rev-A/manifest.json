@@ -1,0 +1,29 @@
+{
+  "part_id": "PU-105",
+  "revision": "A",
+  "status": "DRAFT",
+  "engine": "0.4.0a1",
+  "kernel": "7.9.3.1.1",
+  "hash": "455e043875fb7953c09fb8e5e8311aaea50b7c5da0479478775e6e898edcadf8",
+  "request_id": "first",
+  "request_hash": "a2e7410fabb250cc01c0d2009468cbf49e1d6f942d6de7cb06d2ab46132433b1",
+  "changes": {},
+  "issues": [],
+  "size_mm": [
+    48.0,
+    104.0,
+    104.0
+  ],
+  "mass_kg": null,
+  "checksums": {
+    "design.json": "2168adbf7ca74476eee1fa25a35a3686a00efde154e730b3ca6915c13a238154",
+    "drawing.dxf": "5ec2171c6ad81aa496eab8d6e6a55a868c056c92eb1c325939fe5ceed9f81690",
+    "drawing.pdf": "cd571a21541747dae25b96e4d11a3b4f7cd42a39c3b45cda85db8ba3cb192220",
+    "evidence.json": "fb61805363c7ed95836578ffca0d3863c52f88193afc23de89f320776f787225",
+    "inspection.json": "7e4779ddcb693caea8a5b5940a8102e87451e7763cb9e0a8c8f435a1ae83a010",
+    "model.glb": "bb69c6cb7ab51b5c2ad2567b8384a092a51e80037bc21edfccd836d8edd4b37e",
+    "model.step": "9531bf5ff656488093424043a5661df6d49c8d3c932d0e830ac4412f8b7a3a64",
+    "model.stl": "a23c404f7833d2bd2fc97b981a97fc55ba5791f7b2378ef8c77360319bfa03e9",
+    "preview.html": "dc1f1ca3b0e250887ffaed0a54deadf11bd4e3f26d4fb470ad60979ffba28808"
+  }
+}

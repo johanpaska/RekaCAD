@@ -1,0 +1,147 @@
+{
+  "size_mm": [
+    128.0,
+    128.0,
+    28.0
+  ],
+  "expected_volume_mm3": 157918.1689536396,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BASE": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 128679.63509103788
+    },
+    "BOSS": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 73287.07342294276
+    },
+    "TOP": {
+      "operation": "fillet",
+      "count": 1,
+      "volume_delta_mm3": -757.3927938736451
+    },
+    "RECESS": {
+      "operation": "drill",
+      "count": 1,
+      "volume_delta_mm3": -39269.90816987245
+    },
+    "FIX": {
+      "operation": "drill",
+      "count": 8,
+      "volume_delta_mm3": -4021.2385965949506
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 37781.18236866782,
+  "centroid_mm": [
+    1.7347407327907184e-12,
+    -4.497857618985121e-14,
+    10.147813623093594
+  ],
+  "faces": 16,
+  "features_mm": {},
+  "measured_mm": [
+    128.0,
+    128.0,
+    28.0
+  ],
+  "volume_mm3": 157918.16895364822,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "section_area_mm2": 1409.1327412287178,
+  "views": {
+    "DEPAN": {
+      "width": 128.00000020000004,
+      "height": 28.000000201859642,
+      "hidden": 71
+    },
+    "ATAS": {
+      "width": 128.0,
+      "height": 128.0,
+      "hidden": 12
+    },
+    "KANAN": {
+      "width": 128.0000002,
+      "height": 28.000000201859642,
+      "hidden": 74
+    },
+    "A-A": {
+      "width": 128.0,
+      "height": 28.0,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "RECESS": {
+      "verified_top_rims": false
+    },
+    "FIX": {
+      "verified_top_rims": true,
+      "centers_mm": [
+        [
+          53.0,
+          0.0
+        ],
+        [
+          37.47665940288702,
+          37.476659402887016
+        ],
+        [
+          3.245314017740486e-15,
+          53.0
+        ],
+        [
+          -37.476659402887016,
+          37.47665940288702
+        ],
+        [
+          -53.0,
+          6.490628035480972e-15
+        ],
+        [
+          -37.47665940288703,
+          -37.476659402887016
+        ],
+        [
+          -9.735942053221457e-15,
+          -53.0
+        ],
+        [
+          37.47665940288701,
+          -37.47665940288703
+        ]
+      ]
+    }
+  },
+  "pitch_dimensions": [
+    106.0
+  ],
+  "scale": "1:5",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

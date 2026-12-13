@@ -1,0 +1,98 @@
+{
+  "size_mm": [
+    180.0,
+    100.0,
+    10.0
+  ],
+  "centers_mm": [
+    [
+      20.0,
+      15.0
+    ],
+    [
+      20.0,
+      85.0
+    ],
+    [
+      160.0,
+      15.0
+    ],
+    [
+      160.0,
+      85.0
+    ]
+  ],
+  "clearance_mm": {
+    "corner": 42.0,
+    "edge": 9.0,
+    "horizontal": 128.0,
+    "vertical": 58.0
+  },
+  "expected_volume_mm3": 174926.72587712816,
+  "features_mm": {
+    "H1.1": {
+      "center": [
+        19.999999999999606,
+        15.0
+      ],
+      "diameter": 12.0,
+      "height": 10.0
+    },
+    "H1.2": {
+      "center": [
+        19.999999999999606,
+        85.0
+      ],
+      "diameter": 12.0,
+      "height": 10.0
+    },
+    "H1.3": {
+      "center": [
+        159.9999999999996,
+        15.0
+      ],
+      "diameter": 12.0,
+      "height": 10.0
+    },
+    "H1.4": {
+      "center": [
+        159.9999999999996,
+        85.0
+      ],
+      "diameter": 12.0,
+      "height": 10.0
+    },
+    "R": 8.000000000000002
+  },
+  "measured_mm": [
+    180.0,
+    100.0,
+    10.0
+  ],
+  "volume_mm3": 174926.7258771289,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

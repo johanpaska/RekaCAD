@@ -1,0 +1,40 @@
+{
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "RC-001",
+    "revision": "A",
+    "family": "hub_flange",
+    "units": "mm",
+    "base": {
+      "diameter": 150,
+      "thickness": 16
+    },
+    "hub": {
+      "diameter": 80,
+      "height": 12
+    },
+    "bore": {
+      "diameter": 50,
+      "through": true
+    },
+    "pattern": {
+      "id": "H1",
+      "count": 6,
+      "pcd": 114,
+      "diameter": 12,
+      "start_deg": 0,
+      "through": true,
+      "spacing": "equal"
+    },
+    "material": {
+      "density_kg_m3": 2700,
+      "source": "assumption"
+    },
+    "sheet": {
+      "size": "A4",
+      "projection": "first_angle",
+      "scale": "auto"
+    }
+  },
+  "request_id": "demo-a"
+}

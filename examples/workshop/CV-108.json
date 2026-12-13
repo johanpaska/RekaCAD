@@ -1,0 +1,83 @@
+{
+  "request_id": "first",
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "CV-108",
+    "revision": "A",
+    "units": "mm",
+    "family": "feature_part",
+    "title": "Tutup inspeksi",
+    "features": [
+      {
+        "id": "BASE",
+        "op": "add",
+        "profile": {
+          "kind": "circle",
+          "diameter": 128
+        },
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "depth": 10
+      },
+      {
+        "id": "BOSS",
+        "op": "add",
+        "profile": {
+          "kind": "circle",
+          "diameter": 72
+        },
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          10
+        ],
+        "depth": 18
+      },
+      {
+        "id": "TOP",
+        "op": "fillet",
+        "edges": ">Z",
+        "size": 4
+      },
+      {
+        "op": "drill",
+        "id": "RECESS",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "depth": 20,
+        "diameter": 50,
+        "plane": "XY"
+      },
+      {
+        "op": "drill",
+        "id": "FIX",
+        "origin": [
+          0,
+          0,
+          10
+        ],
+        "depth": -10,
+        "diameter": 8,
+        "plane": "XY",
+        "pattern": {
+          "kind": "polar",
+          "radius": 53,
+          "count": 8
+        }
+      }
+    ],
+    "sheet": {
+      "projection": "third_angle",
+      "size": "A4",
+      "section_y": 0
+    }
+  }
+}

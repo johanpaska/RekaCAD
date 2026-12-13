@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "part_id": "LT-110",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": 0.0
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Transisi persegi",
+  "features": [
+    {
+      "id": "BODY",
+      "op": "loft",
+      "stations": [
+        {
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": {
+            "kind": "rect",
+            "width": 120.0,
+            "height": 80.0
+          }
+        },
+        {
+          "origin": [
+            12.0,
+            0.0,
+            65.0
+          ],
+          "profile": {
+            "kind": "rect",
+            "width": 64.0,
+            "height": 44.0
+          }
+        }
+      ],
+      "ruled": true
+    },
+    {
+      "id": "BORE",
+      "plane": "XY",
+      "origin": [
+        12.0,
+        0.0,
+        65.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 24.0,
+      "depth": -65.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

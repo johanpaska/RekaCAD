@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "part_id": "FR-107",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": null
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Garpu penghubung",
+  "features": [
+    {
+      "id": "BASE",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 90.0,
+        "height": 60.0
+      },
+      "depth": 14.0
+    },
+    {
+      "id": "ROUND",
+      "op": "fillet",
+      "edges": "|Z",
+      "size": 6.0
+    },
+    {
+      "id": "LUGS",
+      "plane": "XY",
+      "origin": [
+        -32.0,
+        0.0,
+        14.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 1,
+        "dx": 64.0,
+        "dy": 0.0
+      },
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 16.0,
+        "height": 60.0
+      },
+      "depth": 52.0
+    },
+    {
+      "id": "CAP1",
+      "plane": "YZ",
+      "origin": [
+        -40.0,
+        0.0,
+        66.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "circle",
+        "diameter": 60.0
+      },
+      "depth": 16.0
+    },
+    {
+      "id": "CAP2",
+      "plane": "YZ",
+      "origin": [
+        24.0,
+        0.0,
+        66.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "circle",
+        "diameter": 60.0
+      },
+      "depth": 16.0
+    },
+    {
+      "id": "PIN",
+      "plane": "YZ",
+      "origin": [
+        -40.0,
+        0.0,
+        66.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 28.0,
+      "depth": 80.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    },
+    {
+      "id": "STUD",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        14.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 18.0,
+      "depth": -14.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

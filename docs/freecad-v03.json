@@ -1,0 +1,49 @@
+{
+  "version": [
+    "26",
+    "3",
+    "0"
+  ],
+  "results": {
+    "output/BR-101/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/BR-101/Rev-B/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/BU-103/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/CV-108/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/FR-107/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/PL-104/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/PU-105/Rev-A/model.step": {
+      "max_error_mm": 8.668621376273222e-13,
+      "relative_volume_error": 0.0
+    },
+    "output/SH-102/Rev-A/model.step": {
+      "max_error_mm": 9.094947017729282e-13,
+      "relative_volume_error": 0.0
+    },
+    "output/VB-106/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    },
+    "output/IMP-109/Rev-A/model.step": {
+      "max_error_mm": 0.0,
+      "relative_volume_error": 0.0
+    }
+  }
+}

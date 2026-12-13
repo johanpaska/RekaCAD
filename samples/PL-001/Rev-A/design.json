@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "part_id": "PL-001",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A4",
+    "projection": "first_angle",
+    "scale": "auto"
+  },
+  "material": null,
+  "family": "mounting_plate",
+  "base": {
+    "length": 180.0,
+    "width": 100.0,
+    "radius": 8.0,
+    "thickness": 10.0
+  },
+  "pattern": {
+    "diameter": 12.0,
+    "through": true,
+    "count": 4,
+    "offset_x": 20.0,
+    "offset_y": 15.0
+  }
+}

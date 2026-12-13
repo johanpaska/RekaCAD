@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rekacad"
+version = "0.4.0a1"
+requires-python = ">=3.12"
+dependencies = ["cadquery==2.8.0","trimesh==5.2.5","ezdxf==1.4.5","reportlab==5.1.3","typer==0.29.3","mcp==1.30.0","pydantic==2.14.4","filelock>=3","Pillow>=11"]
+
+[project.scripts]
+rekacad = "rekacad.cli:app"
+
+[tool.setuptools]
+packages = ["rekacad"]
+[tool.setuptools.package-data]
+rekacad = ["*.js","*.html","*.json","*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E9","F","I"]

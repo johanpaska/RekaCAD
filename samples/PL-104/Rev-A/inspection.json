@@ -1,0 +1,161 @@
+{
+  "size_mm": [
+    160.0,
+    96.0,
+    22.000000000000004
+  ],
+  "expected_volume_mm3": 285797.96883093443,
+  "reference_method": "pre-export B-Rep",
+  "operations": {
+    "BASE": {
+      "operation": "add",
+      "count": 1,
+      "volume_delta_mm3": 337920.0
+    },
+    "ROUND": {
+      "operation": "fillet",
+      "count": 4,
+      "volume_delta_mm3": -1208.6375437455717
+    },
+    "BEVEL": {
+      "operation": "chamfer",
+      "count": 8,
+      "volume_delta_mm3": -248.08554367744364
+    },
+    "POCKET": {
+      "operation": "cut",
+      "count": 1,
+      "volume_delta_mm3": -31200.0
+    },
+    "BORE": {
+      "operation": "drill",
+      "count": 1,
+      "volume_delta_mm3": -8620.53024145047
+    },
+    "MOUNT": {
+      "operation": "drill",
+      "count": 4,
+      "volume_delta_mm3": -9996.547823722707
+    },
+    "LOCATE": {
+      "operation": "drill",
+      "count": 2,
+      "volume_delta_mm3": -848.2300164693734
+    }
+  },
+  "clearance_mm": {},
+  "centers_mm": [],
+  "surface_mm2": 46575.192825289116,
+  "centroid_mm": [
+    8.035767392269169e-13,
+    -1.3571073452476856e-14,
+    10.22910421116353
+  ],
+  "faces": 40,
+  "features_mm": {},
+  "measured_mm": [
+    160.0,
+    96.0,
+    22.0
+  ],
+  "volume_mm3": 285797.96883093665,
+  "mass_kg": null,
+  "density_source": null,
+  "mesh_closed": true,
+  "cadquery": "2.8.0",
+  "kernel": "7.9.3.1.1",
+  "section_area_mm2": 3011.0,
+  "views": {
+    "DEPAN": {
+      "width": 160.0000002,
+      "height": 22.000000200000002,
+      "hidden": 87
+    },
+    "ATAS": {
+      "width": 160.0,
+      "height": 96.0,
+      "hidden": 23
+    },
+    "KANAN": {
+      "width": 96.0000002,
+      "height": 22.000000200000002,
+      "hidden": 109
+    },
+    "A-A": {
+      "width": 160.0,
+      "height": 22.0,
+      "hidden": 0
+    }
+  },
+  "feature_table_complete": true,
+  "dimension_scope": "Overall envelope and nominal feature schedule. Check feature locations before production.",
+  "drill_groups": {
+    "BORE": {
+      "verified_top_rims": true,
+      "centers_mm": [
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "MOUNT": {
+      "verified_top_rims": true,
+      "centers_mm": [
+        [
+          -62.0,
+          -31.0
+        ],
+        [
+          -62.0,
+          31.0
+        ],
+        [
+          62.0,
+          -31.0
+        ],
+        [
+          62.0,
+          31.0
+        ]
+      ]
+    },
+    "LOCATE": {
+      "verified_top_rims": true,
+      "centers_mm": [
+        [
+          -62.0,
+          0.0
+        ],
+        [
+          62.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "pitch_dimensions": [
+    124.0,
+    62.0
+  ],
+  "scale": "1:2",
+  "issues": [],
+  "drawing_review": {
+    "status": "DRAFT",
+    "standard_conformity": "NOT_VERIFIED",
+    "missing_fields": [
+      "owner",
+      "author",
+      "checker",
+      "date",
+      "material_name",
+      "tolerance"
+    ],
+    "requires_manual_review": [
+      "dimension completeness",
+      "fit and tolerances",
+      "line and text interference",
+      "printed scale"
+    ]
+  }
+}

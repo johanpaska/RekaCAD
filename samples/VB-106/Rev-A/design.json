@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "part_id": "VB-106",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": null
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Blok prisma V",
+  "features": [
+    {
+      "id": "BODY",
+      "plane": "XZ",
+      "origin": [
+        0.0,
+        32.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "polygon",
+        "points": [
+          [
+            -45.0,
+            0.0
+          ],
+          [
+            45.0,
+            0.0
+          ],
+          [
+            45.0,
+            56.0
+          ],
+          [
+            25.0,
+            56.0
+          ],
+          [
+            0.0,
+            31.0
+          ],
+          [
+            -25.0,
+            56.0
+          ],
+          [
+            -45.0,
+            56.0
+          ]
+        ]
+      },
+      "depth": 64.0
+    },
+    {
+      "id": "FIX",
+      "plane": "XY",
+      "origin": [
+        -35.0,
+        -20.0,
+        56.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 2,
+        "dx": 70.0,
+        "dy": 40.0
+      },
+      "op": "drill",
+      "diameter": 8.0,
+      "depth": -56.0,
+      "recess": "countersink",
+      "mouth": 14.0,
+      "recess_depth": 3.0
+    }
+  ]
+}

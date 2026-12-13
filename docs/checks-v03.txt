@@ -1,0 +1,20 @@
+PASS BR-101 DXF lengths and hashes
+PASS BU-103 DXF lengths and hashes
+PASS CV-108 DXF lengths and hashes
+PASS FR-107 DXF lengths and hashes
+PASS PL-104 DXF lengths and hashes
+PASS PU-105 DXF lengths and hashes
+PASS SH-102 DXF lengths and hashes
+PASS VB-106 DXF lengths and hashes
+PASS revision and replay
+PASS bore volume delta
+PASS revision conflict
+PASS read-only STEP
+PASS duplicate
+PASS zero depth
+PASS invalid countersink
+PASS no effect
+PASS disconnected
+PASS oversized pattern
+...............................                                          [100%]
+31 passed in 12.63s

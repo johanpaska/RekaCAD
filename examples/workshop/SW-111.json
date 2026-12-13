@@ -1,0 +1,43 @@
+{
+  "request_id": "first",
+  "spec": {
+    "part_id": "SW-111",
+    "schema_version": "1.0",
+    "revision": "A",
+    "units": "mm",
+    "title": "Pegangan U",
+    "features": [
+      {
+        "id": "BEND",
+        "op": "sweep",
+        "diameter": 14,
+        "path": [
+          [
+            -50,
+            0,
+            0
+          ],
+          [
+            -50,
+            0,
+            60
+          ],
+          [
+            50,
+            0,
+            60
+          ],
+          [
+            50,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "family": "feature_part",
+    "sheet": {
+      "section_y": 0
+    }
+  }
+}

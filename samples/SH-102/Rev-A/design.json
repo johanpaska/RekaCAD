@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "part_id": "SH-102",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "third_angle",
+    "scale": "auto",
+    "section_y": null
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Poros bertingkat",
+  "features": [
+    {
+      "id": "BODY",
+      "op": "revolve",
+      "axis": "X",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          11.0
+        ],
+        [
+          1.0,
+          12.0
+        ],
+        [
+          32.0,
+          12.0
+        ],
+        [
+          32.0,
+          18.0
+        ],
+        [
+          60.0,
+          18.0
+        ],
+        [
+          60.0,
+          24.0
+        ],
+        [
+          76.0,
+          24.0
+        ],
+        [
+          76.0,
+          15.0
+        ],
+        [
+          134.0,
+          15.0
+        ],
+        [
+          136.0,
+          13.0
+        ],
+        [
+          136.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "RELIEF",
+      "op": "groove",
+      "axis": "X",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "points": [
+        [
+          23.0,
+          10.0
+        ],
+        [
+          23.0,
+          14.0
+        ],
+        [
+          26.0,
+          14.0
+        ],
+        [
+          26.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "id": "KEY",
+      "plane": "XY",
+      "origin": [
+        105.0,
+        0.0,
+        15.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "cut",
+      "profile": {
+        "kind": "slot",
+        "length": 38.0,
+        "width": 8.0
+      },
+      "depth": -4.0
+    },
+    {
+      "id": "CROSS",
+      "plane": "XZ",
+      "origin": [
+        14.0,
+        12.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 6.0,
+      "depth": 24.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

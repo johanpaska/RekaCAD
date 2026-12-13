@@ -1,0 +1,23 @@
+{
+  "spec": {
+    "schema_version": "1.0",
+    "part_id": "PL-001",
+    "revision": "A",
+    "units": "mm",
+    "family": "mounting_plate",
+    "base": {
+      "length": 180,
+      "width": 100,
+      "thickness": 10,
+      "radius": 8
+    },
+    "pattern": {
+      "count": 4,
+      "diameter": 12,
+      "offset_x": 20,
+      "offset_y": 15,
+      "through": true
+    }
+  },
+  "request_id": "demo-a"
+}

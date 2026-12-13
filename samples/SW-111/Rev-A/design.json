@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "part_id": "SW-111",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": 0.0
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Pegangan U",
+  "features": [
+    {
+      "id": "BEND",
+      "op": "sweep",
+      "path": [
+        [
+          -50.0,
+          0.0,
+          0.0
+        ],
+        [
+          -50.0,
+          0.0,
+          60.0
+        ],
+        [
+          50.0,
+          0.0,
+          60.0
+        ],
+        [
+          50.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "diameter": 14.0
+    }
+  ]
+}

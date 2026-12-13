@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "part_id": "BR-101",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": null
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Dudukan siku berusuk",
+  "features": [
+    {
+      "id": "BASE",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 120.0,
+        "height": 80.0
+      },
+      "depth": 12.0
+    },
+    {
+      "id": "CORNERS",
+      "op": "fillet",
+      "edges": "|Z",
+      "size": 6.0
+    },
+    {
+      "id": "WEB",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        31.0,
+        12.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "rect",
+        "width": 96.0,
+        "height": 12.0
+      },
+      "depth": 64.0
+    },
+    {
+      "id": "LEFT",
+      "plane": "YZ",
+      "origin": [
+        -33.0,
+        -28.0,
+        12.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "polygon",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            53.0,
+            0.0
+          ],
+          [
+            53.0,
+            52.0
+          ]
+        ]
+      },
+      "depth": 8.0
+    },
+    {
+      "id": "RIGHT",
+      "plane": "YZ",
+      "origin": [
+        25.0,
+        -28.0,
+        12.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "add",
+      "profile": {
+        "kind": "polygon",
+        "points": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            53.0,
+            0.0
+          ],
+          [
+            53.0,
+            52.0
+          ]
+        ]
+      },
+      "depth": 8.0
+    },
+    {
+      "id": "SLOTS",
+      "plane": "XY",
+      "origin": [
+        -46.0,
+        -8.0,
+        0.0
+      ],
+      "angle": 90.0,
+      "pattern": {
+        "kind": "grid",
+        "nx": 2,
+        "ny": 1,
+        "dx": 92.0,
+        "dy": 0.0
+      },
+      "op": "cut",
+      "profile": {
+        "kind": "slot",
+        "length": 32.0,
+        "width": 10.0
+      },
+      "depth": 12.0
+    },
+    {
+      "id": "MOUNT",
+      "plane": "XZ",
+      "origin": [
+        0.0,
+        37.0,
+        46.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "drill",
+      "diameter": 20.0,
+      "depth": 12.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "part_id": "PU-105",
+  "revision": "A",
+  "units": "mm",
+  "sheet": {
+    "owner": "-",
+    "author": "-",
+    "checker": "-",
+    "date": "-",
+    "material_name": "-",
+    "tolerance": "-",
+    "size": "A3",
+    "projection": "first_angle",
+    "scale": "auto",
+    "section_y": 0.0
+  },
+  "material": null,
+  "family": "feature_part",
+  "title": "Puli alur ganda",
+  "features": [
+    {
+      "id": "BODY",
+      "op": "revolve",
+      "axis": "X",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "points": [
+        [
+          -24.0,
+          10.0
+        ],
+        [
+          -24.0,
+          18.0
+        ],
+        [
+          -18.0,
+          18.0
+        ],
+        [
+          -18.0,
+          52.0
+        ],
+        [
+          -13.0,
+          52.0
+        ],
+        [
+          -10.0,
+          42.0
+        ],
+        [
+          -6.0,
+          42.0
+        ],
+        [
+          -3.0,
+          52.0
+        ],
+        [
+          3.0,
+          52.0
+        ],
+        [
+          6.0,
+          42.0
+        ],
+        [
+          10.0,
+          42.0
+        ],
+        [
+          13.0,
+          52.0
+        ],
+        [
+          18.0,
+          52.0
+        ],
+        [
+          18.0,
+          18.0
+        ],
+        [
+          24.0,
+          18.0
+        ],
+        [
+          24.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "id": "LIGHT",
+      "plane": "YZ",
+      "origin": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "angle": 0,
+      "pattern": {
+        "kind": "polar",
+        "radius": 30.0,
+        "count": 6,
+        "start_deg": 0
+      },
+      "op": "drill",
+      "diameter": 14.0,
+      "depth": 36.0,
+      "recess": "plain",
+      "mouth": null,
+      "recess_depth": null
+    },
+    {
+      "id": "KEY",
+      "plane": "YZ",
+      "origin": [
+        -24.0,
+        0.0,
+        10.0
+      ],
+      "angle": 0,
+      "pattern": null,
+      "op": "cut",
+      "profile": {
+        "kind": "rect",
+        "width": 6.0,
+        "height": 5.0
+      },
+      "depth": 48.0
+    }
+  ]
+}
