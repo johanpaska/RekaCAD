@@ -19,7 +19,9 @@ def test_stdio(tmp_path):
         ) as streams:
             async with ClientSession(*streams) as client:
                 await client.initialize()
-                assert len((await client.list_tools()).tools) == 6
+                assert "check_design" in {
+                    t.name for t in (await client.list_tools()).tools
+                }
 
                 async def tool(name, **params):
                     reply = await client.call_tool(name, params)

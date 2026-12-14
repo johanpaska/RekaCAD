@@ -1,0 +1,116 @@
+{
+  "request_id": "first",
+  "spec": {
+    "family": "feature_part",
+    "schema_version": "1.0",
+    "units": "mm",
+    "revision": "A",
+    "part_id": "IM-201",
+    "title": "Impeler sembilan sudu",
+    "features": [
+      {
+        "id": "DISK",
+        "op": "revolve",
+        "axis": "Z",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            58
+          ],
+          [
+            4,
+            58
+          ],
+          [
+            5,
+            57
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "VANES",
+        "op": "loft",
+        "copies": 9,
+        "ruled": false,
+        "stations": [
+          {
+            "origin": [
+              34,
+              0,
+              4
+            ],
+            "angle": -10,
+            "profile": {
+              "kind": "rect",
+              "width": 38,
+              "height": 4
+            }
+          },
+          {
+            "origin": [
+              34,
+              2,
+              12
+            ],
+            "angle": -3,
+            "profile": {
+              "kind": "rect",
+              "width": 37,
+              "height": 3.5
+            }
+          },
+          {
+            "origin": [
+              33,
+              5,
+              21
+            ],
+            "angle": 6,
+            "profile": {
+              "kind": "rect",
+              "width": 35,
+              "height": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "BORE",
+        "op": "drill",
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          26
+        ],
+        "diameter": 12,
+        "depth": -27
+      }
+    ]
+  }
+}

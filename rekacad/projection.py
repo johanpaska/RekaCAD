@@ -17,11 +17,13 @@ from .design import (
     Issue,
     Loft,
     Rect,
+    Shell,
     Slot,
     Sweep,
     Turn,
 )
 from .drawing import Sheet, frame, num
+from .precision import annotations, verify_geometry
 from .section import cross_section, cutting_plane, hatch
 
 views = {
@@ -112,7 +114,7 @@ def numbers(values):
 
 def legend(f):
     if isinstance(f, Loft):
-        rows = [f.op.upper() + "  /  XY"]
+        rows = [f.op.upper() + "  /  XY" + (f"  x{f.copies} Z" if f.copies > 1 else "")]
         for st in f.stations:
             p = st.profile
             desc = (
@@ -122,12 +124,26 @@ def legend(f):
                 if isinstance(p, Circle)
                 else p.kind
             )
-            rows.append(numbers(st.origin) + "   " + desc)
+            rows.append(
+                numbers(st.origin)
+                + "   "
+                + desc
+                + (f"  {num(st.angle)} deg" if st.angle else "")
+            )
         return rows
+    if isinstance(f, Shell):
+        return [f"SHELL {f.opening}  t={num(f.thickness)}"]
     if isinstance(f, Sweep):
-        return [f.op.upper() + "   Ø" + num(f.diameter)] + [
-            numbers(pt) for pt in f.path
-        ]
+        extra = []
+        if f.bend_radius:
+            extra.append("R " + num(f.bend_radius))
+        if f.wall:
+            extra.append("t " + num(f.wall))
+        return (
+            extra
+            + [f.op.upper() + "   Ø" + num(f.diameter)]
+            + [numbers(pt) for pt in f.path]
+        )
     if isinstance(f, Finish):
         return [f"{f.op.upper()}  {num(f.size)}   {f.edges}"]
     if isinstance(f, Turn):
@@ -162,6 +178,8 @@ def legend(f):
     if isinstance(f, Drill):
         rows[0] = desc + "   Langkah bor " + num(abs(f.depth))
         rows[1] += "   " + ("+" if f.depth > 0 else "-") + f.plane
+    if not isinstance(f, Drill) and f.draft_deg:
+        rows.append(f"Draft {num(f.draft_deg)} deg")
     if not isinstance(f, Drill) and hasattr(f.profile, "points"):
         pts = f.profile.points
         rows.extend(
@@ -220,6 +238,10 @@ def info(g, s, split, top):
 
 def general(s, out, report):
     obj = cq.importers.importStep(str(out / "model.step")).val()
+    if s.sheet.precision:
+        report["precision"] = verify_geometry(obj, s.sheet.precision)
+        if s.sheet.size != "A3":
+            raise Issue("SHEET_OVERFLOW", detail="Precision layout requires A3")
     sy = s.sheet.section_y
     section = cross_section(obj, sy) if sy is not None else None
     data = {
@@ -289,12 +311,25 @@ def general(s, out, report):
             2.7,
         )
     a, b, c = dx / factor / 2, dy / factor / 2, dz / factor / 2
-    g.dim(fx - a, fx + a, fy + c, fy + c + 7, num(dx))
+    if s.sheet.precision:
+        annotations(g, report, fx, fy, ty, a, c)
+        g.dim(
+            fx - a,
+            fx + a,
+            fy - c,
+            fy - c - 8,
+            "Ø"
+            + num(dx)
+            + (" " + s.sheet.precision.shaft if s.sheet.precision.shaft else ""),
+        )
+    else:
+        g.dim(fx - a, fx + a, fy + c, fy + c + 7, num(dx))
     g.dim(fy - c, fy + c, fx - a, fx - a - 8, num(dz), True)
-    g.dim(sx - b, sx + b, fy + c, fy + c + 7, num(dy))
+    if not s.sheet.precision:
+        g.dim(sx - b, sx + b, fy + c, fy + c + 7, num(dy))
     if not isinstance(s, ImportedPart):
         drill_positions(g, s, data, fx, ty, report)
-    g.save()
+    g.save(min_dimensions=2 if s.sheet.precision and not s.sheet.precision.bore else 3)
     return factor
 
 

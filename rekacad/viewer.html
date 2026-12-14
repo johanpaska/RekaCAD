@@ -12,11 +12,20 @@ aside{position:absolute;right:4vw;top:5%;background:#fcfdfeee;border:1px solid #
 aside select{font:inherit;color:#006d69;border:none;background:transparent;font-weight:bold}aside label+label{margin-left:12px}input{accent-color:#006d69;vertical-align:middle}aside div{margin-top:12px}aside output{display:inline-block;min-width:80px;text-align:right;font:12px monospace}input[type=range]{width:125px}a{color:#006d69;font-weight:bold;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:760px){section{top:3%;right:4vw}aside{top:auto;bottom:13%;right:50%;transform:translateX(50%);white-space:nowrap}footer{gap:9px}footer em{display:none}h1{font-size:18px}}
 @media(max-height:540px){section small{display:none}section h1{font-size:15px}aside{top:3%;bottom:auto;right:2%;transform:none}header,footer{padding-block:6px}nav{bottom:1%}}
+#distance:empty{display:none}#distance{font:13px monospace;color:#a3400d}
+@media(max-width:1000px){footer em{display:none}aside{top:auto;bottom:16%;right:50%;transform:translateX(50%);white-space:nowrap}}
+@media(max-width:410px){nav button{padding:9px 5px}aside{font-size:12px}footer{flex-wrap:wrap}header b{font-size:17px}header span{font-size:10px;overflow-wrap:anywhere}}
+#parts{position:absolute;left:4vw;top:22%;border:1px solid #bbcdd7;border-radius:9px;background:#ffffffee;padding:12px;max-height:53%;overflow:auto;max-width:245px}
+#parts summary{cursor:pointer;color:#05695f;font-weight:bold}
+#parts label{display:flex;align-items:center;padding-top:10px;gap:5px;font-size:12px;overflow-wrap:anywhere}
+#parts button{margin-left:auto;padding:4px 6px}
+@media(max-width:1000px){#parts{top:14%;max-height:38%;padding:8px}}
 </style>
 <header><b>Reka<i>CAD</i></b><span>@PART / REV @REV</span><strong>DRAFT</strong></header>
 <main><canvas aria-label="Model 3D"></canvas><section><h1>@TYPE</h1><small>@SIZE mm &nbsp; · &nbsp; @HOLES</small></section>
-<aside><label>Irisan <select aria-label="Sumbu irisan"><option value="">Nonaktif</option><option>X</option><option>Y</option><option>Z</option></select></label><label><input type="checkbox" checked> Garis tepi</label><div hidden><input type="range" aria-label="Posisi irisan" min="-99" max="99" value="0"><output></output></div></aside>
+<aside><label>Irisan <select aria-label="Sumbu irisan"><option value="">Nonaktif</option><option>X</option><option>Y</option><option>Z</option></select></label><label><input type="checkbox" checked> Garis tepi</label><label><input id="measure" type="checkbox"> Ukur</label><div hidden><input type="range" aria-label="Posisi irisan" min="-99" max="99" value="0"><output></output></div><div id="distance"></div></aside>
 <nav><button>Depan</button><button>Atas</button><button>Samping</button><button aria-label="Perkecil">−</button><button aria-label="Perbesar">+</button><button>Reset</button></nav></main>
-<footer><em>Seret untuk memutar · Gulir untuk zoom</em><a href="model.step" download>STEP</a><a href="model.glb" download>GLB</a>@DRAWING<span>GLB &nbsp; / &nbsp; PROYEKSI ORTOGRAFIK</span></footer>
+<footer><em>Seret untuk memutar · Gulir untuk zoom</em><a href="model.step" download>STEP</a>@STL@FORMAT<a href="model.glb" download>GLB</a>@DRAWING<span>GLB &nbsp; / &nbsp; PROYEKSI ORTOGRAFIK</span></footer>
+<script id="components" type="application/json">@COMPONENTS</script>
 <script id="data" type="application/octet-stream">@DATA</script>
 <script>@SCRIPT</script></html>

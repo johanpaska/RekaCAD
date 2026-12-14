@@ -53,7 +53,7 @@ def review_spec(
     from .service import directory
 
     directory(part_id)
-    if family == "feature_part":
+    if family in ("feature_part","assembly"):
         raise Issue(
             "UNSUPPORTED_FEATURE",
             detail="Feature trees currently require explicit text specifications",

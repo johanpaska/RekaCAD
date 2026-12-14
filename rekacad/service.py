@@ -13,7 +13,7 @@ from pathlib import Path
 from filelock import FileLock, Timeout
 from pydantic import ValidationError
 
-from .design import ID, Issue, parse, reference
+from .design import ID, Assembly, Issue, parse, reference
 
 ENGINE = version("rekacad")
 
@@ -119,7 +119,7 @@ def response(path, m, formats=None):
     files = m["checksums"]
     if formats is not None:
         if not formats or any(
-            f not in {"step", "stl", "glb", "html", "pdf", "dxf", "json"}
+            f not in {"step", "3mf", "stl", "glb", "html", "pdf", "dxf", "json", "csv"}
             for f in formats
         ):
             raise Issue("INPUT_REQUIRED", detail="formats")
@@ -161,6 +161,55 @@ def replay(rows, request_id, key):
             return response(path, m)
 
 
+def run_worker(tmp, spec, stl):
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-Im", "rekacad.worker"],
+            input=json.dumps(dict(spec=spec, stl=stl)),
+            text=True,
+            cwd=tmp,
+            capture_output=True,
+            timeout=60,
+            env=dict(
+                os.environ,
+                OPENBLAS_NUM_THREADS="1",
+                OMP_NUM_THREADS="1",
+                PYTHONDONTWRITEBYTECODE="1",
+            ),
+        )
+    except subprocess.TimeoutExpired:
+        raise Issue("WORKER_TIMEOUT")
+    if proc.returncode:
+        safe(root() / ".last-error.log").write_text(proc.stderr[-4000:])
+        raise Issue("INVALID_SOLID", returncode=proc.returncode)
+    report = read(tmp / "inspection.json")
+    if "status" in report:
+        raise Issue(**dict(code=report.pop("status"), **report))
+    return report
+
+
+def stage_parts(s, tmp):
+    sources = {}
+    for c in s.components:
+        if c.hash in sources:
+            if sources[c.hash]["part_id"] != c.part_id:
+                raise Issue("REVISION_CONFLICT", component=c.id)
+            continue
+        folder, m = lookup(c.part_id, c.hash)
+        data = (folder / "model.step").read_bytes()
+        sha = digest(data)
+        if sha != m["checksums"]["model.step"] or m["part_id"] != c.part_id:
+            raise Issue("EXPORT_MISMATCH", component=c.id)
+        sources[c.hash] = dict(
+            part_id=c.part_id,
+            revision=m["revision"],
+            step_sha256=sha,
+            mass_kg=m["mass_kg"],
+        )
+        (tmp / (c.hash + ".step")).write_bytes(data)
+    return sources
+
+
 def publish(s, request_id, key, evidence, stl, previous=None, source=None):
     spec = s.model_dump()
     reference(s)
@@ -173,35 +222,18 @@ def publish(s, request_id, key, evidence, stl, previous=None, source=None):
         tmp = Path(folder)
         if source is not None:
             (tmp / "model.step").write_bytes(source)
+        if isinstance(s, Assembly):
+            evidence["sources"] = stage_parts(s, tmp)
         write(tmp / "design.json", spec)
         write(tmp / "evidence.json", evidence)
-        try:
-            proc = subprocess.run(
-                [sys.executable, "-Im", "rekacad.worker"],
-                input=json.dumps(dict(spec=spec, stl=stl)),
-                text=True,
-                cwd=tmp,
-                capture_output=True,
-                timeout=60,
-                env=dict(
-                    os.environ,
-                    OPENBLAS_NUM_THREADS="1",
-                    OMP_NUM_THREADS="1",
-                    PYTHONDONTWRITEBYTECODE="1",
-                ),
-            )
-        except subprocess.TimeoutExpired:
-            raise Issue("WORKER_TIMEOUT")
-        if proc.returncode:
-            safe(root() / ".last-error.log").write_text(proc.stderr[-4000:])
-            raise Issue("INVALID_SOLID", returncode=proc.returncode)
-        report = read(tmp / "inspection.json")
-        if "status" in report:
-            raise Issue(**dict(code=report.pop("status"), **report))
+        report = run_worker(tmp, spec, stl)
+        if isinstance(s, Assembly):
+            for sha in evidence["sources"]:
+                (tmp / (sha + ".step")).unlink()
         changes = {}
         if previous:
             old = read(previous / "inspection.json")
-            if "operations" in report:
+            if "operations" in report or isinstance(s, Assembly):
                 changes["parameters"] = evidence["patch"]
                 changes["volume_mm3"] = dict(
                     before=old["volume_mm3"], after=report["volume_mm3"]
@@ -305,6 +337,18 @@ def revise_part(part_id: str, base_hash: str, patch: list[dict], request_id: str
     if not 1 <= len(patch) <= 24:
         raise Issue("INPUT_REQUIRED")
     for op in patch:
+        if spec["family"] == "assembly":
+            match = re.fullmatch(
+                r"/components/([A-Z][A-Z0-9_-]*)/(hash|origin|rotation|explode|color)",
+                op.get("path", ""),
+            )
+            if not match or set(op) != {"op", "path", "value"} or op["op"] != "replace":
+                raise Issue("INVALID_PATCH")
+            target = next((c for c in spec["components"] if c["id"] == match[1]), None)
+            if target is None:
+                raise Issue("INVALID_PATCH")
+            target[match[2]] = op["value"]
+            continue
         if (
             spec["family"] == "feature_part"
             and set(op) == {"op", "path", "value"}

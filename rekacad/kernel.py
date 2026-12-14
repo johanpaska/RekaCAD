@@ -1,10 +1,14 @@
 import base64
+import json
 import math
+import re
 from importlib.metadata import version
 from pathlib import Path
 
 import cadquery as cq
 import trimesh
+from OCP.Interface import Interface_Static
+from OCP.STEPControl import STEPControl_Writer
 
 from .design import FeaturePart, Flange, ImportedPart, Issue, reference
 
@@ -14,15 +18,39 @@ def require(ok, check):
         raise Issue("EXPORT_MISMATCH", check=check)
 
 
+def export_ap242(shape, path):
+    # Constructing the writer initializes OCCT's process-wide STEP settings.
+    STEPControl_Writer()
+    key = "write.step.schema"
+    previous = Interface_Static.CVal_s(key)
+    try:
+        require(Interface_Static.SetCVal_s(key, "AP242DIS"), "STEP schema")
+        if isinstance(shape, cq.Assembly):
+            shape.export(path, unit="MM", outputUnit="MM")
+        else:
+            shape.exportStep(path, unit="MM", outputUnit="MM")
+    finally:
+        Interface_Static.SetCVal_s(key, previous)
+
+
 def generate(s, out, stl=False):
     custom = isinstance(s, (FeaturePart, ImportedPart))
     imported = isinstance(s, ImportedPart)
     if imported:
         try:
             objects = cq.importers.importStep(str(out / "model.step")).vals()
-            if len(objects) != 1 or len(objects[0].Solids()) != 1:
-                raise Issue("INVALID_SOLID", detail="Expected one STEP solid")
-            shape = objects[0]
+            shape = (
+                objects[0] if len(objects) == 1 else cq.Compound.makeCompound(objects)
+            )
+            solids = shape.Solids()
+            if not 1 <= len(solids) <= 100 or not all(
+                body.isValid() and body.Volume() > 0 for body in solids
+            ):
+                raise Issue(
+                    "INVALID_SOLID", detail="Expected 1 to 100 closed STEP solids"
+                )
+            if sum(len(body.Faces()) for body in solids) != len(shape.Faces()):
+                raise Issue("INVALID_SOLID", detail="Mixed surfaces and solids")
             if len(shape.Faces()) > 1500:
                 raise Issue("UNSUPPORTED_FEATURE", detail="1500 faces maximum")
             bb = shape.BoundingBox()
@@ -71,16 +99,25 @@ def generate(s, out, stl=False):
             .hole(p.diameter)
             .val()
         )
-    if not shape.isValid() or len(shape.Solids()) != 1:
+    count = len(shape.Solids())
+    if not shape.isValid() or (not imported and count != 1):
         raise Issue("INVALID_SOLID")
     path = str(out / "model.step")
     if not imported:
-        shape.exportStep(path)
-    step = cq.importers.importStep(path).val()
+        export_ap242(shape, path)
+    with open(path, "rb") as stream:
+        header = stream.read(65536).split(b"ENDSEC;")[0]
+    schema = re.search(rb"FILE_SCHEMA\s*\(\s*\(\s*'([A-Za-z0-9_]+)", header, re.I)
+    ref["step_schema"] = schema[1].decode() if schema else "UNKNOWN"
+    if not imported:
+        require(ref["step_schema"].startswith("AP242_"), "STEP AP242")
+    ref["solid_count"] = count
+    ref["body_volumes_mm3"] = [body.Volume() for body in shape.Solids()]
+    step = shape if imported else cq.importers.importStep(path).val()
     box = step.BoundingBox()
     dims = [box.xlen, box.ylen, box.zlen]
     vol = step.Volume()
-    require(step.isValid() and len(step.Solids()) == 1 and vol > 0, "solid")
+    require(step.isValid() and len(step.Solids()) == count and vol > 0, "solid")
     require(abs(vol / ref["expected_volume_mm3"] - 1) <= 0.0001, "volume")
     require(all(abs(a - b) <= 0.01 for a, b in zip(dims, ref["size_mm"])), "bounds")
     cylinders = [f for f in step.Faces() if f.geomType() == "CYLINDER"]
@@ -144,6 +181,13 @@ def generate(s, out, stl=False):
     step.exportStl(str(tmp), tolerance=0.01, angularTolerance=0.05, parallel=False)
     mesh = trimesh.load_mesh(tmp)
     require(mesh.is_watertight, "STL")
+    package = out / "model.3mf"
+    mesh.export(package)
+    restored = trimesh.load_mesh(package)
+    require(restored.is_watertight and restored.is_winding_consistent, "3MF mesh")
+    require(max(abs(restored.extents - dims)) < 0.05, "3MF units")
+    require(math.isclose(restored.volume, mesh.volume, rel_tol=1e-5), "3MF volume")
+    ref["mesh_triangles"] = len(mesh.faces)
     if not stl:
         tmp.unlink()
     mesh.apply_scale(0.001)
@@ -151,33 +195,22 @@ def generate(s, out, stl=False):
     mesh.export(glb)
     bounds = trimesh.load_mesh(glb).extents * 1000
     require(max(abs(bounds - dims)) < 0.05, "GLB units")
-    assets = Path(__file__).parent
-    html = (
-        (assets / "viewer.html")
-        .read_text()
-        .replace("@PART", s.part_id)
-        .replace("@REV", s.revision)
-        .replace("@SIZE", " × ".join(f"{v:.3f}".rstrip("0").rstrip(".") for v in dims))
-        .replace(
-            "@TYPE",
-            s.title
-            if custom
-            else "Flange bertingkat"
-            if isinstance(s, Flange)
-            else "Pelat pemasangan",
-        )
-        .replace(
-            "@HOLES",
-            "STEP · 1 solid"
-            if imported
-            else f"{len(s.features)} fitur"
-            if custom
-            else f"{p.count} × Ø{p.diameter:g}",
-        )
-        .replace("@DATA", base64.b64encode(glb.read_bytes()).decode())
-        .replace("@SCRIPT", (assets / "viewer.js").read_text())
+    preview(
+        s,
+        out,
+        dims,
+        s.title
+        if custom
+        else "Flange bertingkat"
+        if isinstance(s, Flange)
+        else "Pelat pemasangan",
+        f"STEP · {count} solid"
+        if imported
+        else f"{len(s.features)} fitur"
+        if custom
+        else f"{p.count} × Ø{p.diameter:g}",
+        stl,
     )
-    (out / "preview.html").write_text(html, encoding="utf8")
     return dict(
         **ref,
         features_mm=features,
@@ -189,3 +222,29 @@ def generate(s, out, stl=False):
         cadquery=cq.__version__,
         kernel=version("cadquery-ocp"),
     )
+
+
+def preview(s, out, dims, title, details, stl, entries=None):
+    glb = out / "model.glb"
+    assets = Path(__file__).parent
+    html = (
+        (assets / "viewer.html")
+        .read_text(encoding="utf8")
+        .replace("@PART", s.part_id)
+        .replace("@REV", s.revision)
+        .replace("@SIZE", " × ".join(f"{v:.3f}".rstrip("0").rstrip(".") for v in dims))
+        .replace("@TYPE", title)
+        .replace("@HOLES", details)
+        .replace("@COMPONENTS", json.dumps(entries or []))
+        .replace(
+            "@FORMAT",
+            '<a href="bom.csv" download>BOM</a>'
+            if entries
+            else '<a href="model.3mf" download>3MF</a>',
+        )
+        .replace("@DRAWING", "" if entries else "@DRAWING")
+        .replace("@STL", '<a href="model.stl" download>STL</a>' if stl else "")
+        .replace("@DATA", base64.b64encode(glb.read_bytes()).decode())
+        .replace("@SCRIPT", (assets / "viewer.js").read_text(encoding="utf8"))
+    )
+    (out / "preview.html").write_text(html, encoding="utf8")

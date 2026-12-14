@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "family": "assembly",
+  "units": "mm",
+  "part_id": "ROTOR-301",
+  "revision": "A",
+  "title": "Rotor sembilan sudu",
+  "components": [
+    {
+      "id": "ROTOR",
+      "part_id": "IM-201",
+      "hash": "363329818ae49e3efbf25033e6b7796a14df27e71d30639a7974e4710826a999",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#187f91",
+      "explode": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "AXLE",
+      "part_id": "AX-301",
+      "hash": "209117168eba4b7b3b09437d8af90aefe48dfa55aaa53121637361b2e39c7f7c",
+      "origin": [
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#687f9a",
+      "explode": [
+        0.0,
+        0.0,
+        -75.0
+      ]
+    },
+    {
+      "id": "UPPER",
+      "part_id": "RG-301",
+      "hash": "51b012ac014cdb2aadbf7f56bd0bb292adfef97a111c1efb21c67a5ad6349640",
+      "origin": [
+        0.0,
+        0.0,
+        25.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ef933e",
+      "explode": [
+        0.0,
+        0.0,
+        42.0
+      ]
+    },
+    {
+      "id": "LOWER",
+      "part_id": "RG-301",
+      "hash": "51b012ac014cdb2aadbf7f56bd0bb292adfef97a111c1efb21c67a5ad6349640",
+      "origin": [
+        0.0,
+        0.0,
+        -6.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#ef933e",
+      "explode": [
+        0.0,
+        0.0,
+        -30.0
+      ]
+    }
+  ],
+  "minimum_gap_mm": 0.05
+}

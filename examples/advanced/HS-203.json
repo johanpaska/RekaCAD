@@ -1,0 +1,77 @@
+{
+  "request_id": "first",
+  "spec": {
+    "family": "feature_part",
+    "schema_version": "1.0",
+    "units": "mm",
+    "revision": "A",
+    "part_id": "HS-203",
+    "title": "Rumah sensor",
+    "features": [
+      {
+        "id": "BODY",
+        "op": "add",
+        "plane": "XY",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "depth": 36,
+        "draft_deg": 4,
+        "profile": {
+          "kind": "rect",
+          "width": 100,
+          "height": 68
+        }
+      },
+      {
+        "id": "CAVITY",
+        "op": "shell",
+        "opening": ">Z",
+        "thickness": 3
+      },
+      {
+        "id": "BOSS",
+        "op": "add",
+        "plane": "XY",
+        "origin": [
+          -36,
+          -20,
+          2
+        ],
+        "depth": 21,
+        "profile": {
+          "kind": "circle",
+          "diameter": 12
+        },
+        "pattern": {
+          "kind": "grid",
+          "nx": 2,
+          "ny": 2,
+          "dx": 72,
+          "dy": 40
+        }
+      },
+      {
+        "id": "HOLES",
+        "op": "drill",
+        "plane": "XY",
+        "origin": [
+          -36,
+          -20,
+          23
+        ],
+        "depth": -17,
+        "diameter": 5,
+        "pattern": {
+          "kind": "grid",
+          "nx": 2,
+          "ny": 2,
+          "dx": 72,
+          "dy": 40
+        }
+      }
+    ]
+  }
+}

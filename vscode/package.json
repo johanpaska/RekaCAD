@@ -1,0 +1,17 @@
+{
+  "name": "rekacad-preview",
+  "displayName": "RekaCAD Preview",
+  "description": "Preview RekaCAD JSON and STEP beside the editor and export checked geometry.",
+  "publisher": "rekacad-local",
+  "version": "0.6.0",
+  "engines": {"vscode": "^1.90.0"},
+  "main": "./extension.js",
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "contributes": {
+    "commands": [{"command":"rekacad.preview","title":"RekaCAD: Preview 3D","icon":"$(open-preview)"}],
+    "menus": {
+      "editor/title":[{"command":"rekacad.preview","when":"resourceExtname =~ /^(\\.json|\\.step|\\.stp)$/i","group":"navigation"}],
+      "explorer/context":[{"command":"rekacad.preview","when":"resourceExtname =~ /^(\\.json|\\.step|\\.stp)$/i","group":"navigation"}]
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "name": "rekacad",
   "displayName": "RekaCAD",
-  "description": "Build and inspect local CAD parts with ordered features, draft orthographic PDF/DXF, STEP and interactive previews. Requires RekaCAD 0.4.",
-  "version": "0.4.0",
+  "description": "Build and inspect local CAD parts with ordered features, draft orthographic PDF/DXF, STEP and interactive previews. Requires RekaCAD 0.5.",
+  "version": "0.5.0",
   "author": {
     "name": "Johan Paska",
     "url": "https://github.com/johanpaska"

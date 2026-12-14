@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from .design import FeaturePart, ImportedPart, Issue, parse
+from .design import Assembly, FeaturePart, ImportedPart, Issue, parse
 
 
 def run():
@@ -22,8 +22,14 @@ def run():
         else parse(job["spec"])
     )
     out = Path.cwd()
+    if isinstance(s, Assembly):
+        from .assembly import generate_assembly
+
+        return generate_assembly(s, out)
     report = generate(s, out, job["stl"])
     try:
+        if report["solid_count"] > 1:
+            raise Issue("MULTIBODY_DRAWING_UNSUPPORTED")
         if isinstance(s, (FeaturePart, ImportedPart)):
             from .projection import general
 
@@ -55,7 +61,11 @@ def run():
             ],
         )
     except Issue as exc:
-        if exc.result["status"] not in ("SHEET_OVERFLOW", "ANNOTATION_AMBIGUOUS"):
+        if exc.result["status"] not in (
+            "SHEET_OVERFLOW",
+            "ANNOTATION_AMBIGUOUS",
+            "MULTIBODY_DRAWING_UNSUPPORTED",
+        ):
             raise
         for ext in ["pdf", "dxf"]:
             (out / f"drawing.{ext}").unlink(missing_ok=True)

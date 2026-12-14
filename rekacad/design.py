@@ -155,7 +155,14 @@ class Placed(Feature):
     pattern: Grid | Polar | None = None
 
 
+class Shell(Feature):
+    op: Literal["shell"]
+    opening: Literal[">Z", "<Z", ">X", "<X", ">Y", "<Y"]
+    thickness: Dim = Field(description="Inward wall thickness in mm")
+
+
 class Extrude(Placed):
+    draft_deg: float = Field(default=0, ge=-45, le=45)
     op: Literal["add", "cut"]
     profile: Annotated[Rect | Circle | Slot | Polygon, Field(discriminator="kind")]
     depth: Coord
@@ -187,19 +194,34 @@ class Finish(Feature):
     size: Dim
 
 
+class Precision(Model):
+    bore: Literal["H7"] | None = None
+    shaft: Literal["h6", "g6"] | None = None
+    flatness_mm: float = Field(ge=0.001, le=1, multiple_of=0.001)
+
+
 class DrawingProfile(DrawingIdentity):
     size: Literal["A3", "A4"] = "A3"
     projection: Literal["first_angle", "third_angle"] = "first_angle"
     scale: Literal["auto"] = "auto"
     section_y: Coord | None = None
+    precision: Precision | None = Field(
+        default=None,
+        exclude_if=lambda v: v is None,
+        description="Z-aligned straight cylinder or sleeve, flatness on top end face",
+    )
 
 
 class Station(Model):
+    angle: Angle = 0
     origin: Position
     profile: Annotated[Rect | Circle | Slot | Polygon, Field(discriminator="kind")]
 
 
 class Loft(Feature):
+    copies: int = Field(
+        default=1, ge=1, le=24, description="Equal rotations around global Z"
+    )
     op: Literal["loft", "loft_cut"]
     stations: list[Station] = Field(min_length=2, max_length=10)
     ruled: StrictBool = True
@@ -209,6 +231,10 @@ class Sweep(Feature):
     op: Literal["sweep", "sweep_cut"]
     path: list[Position] = Field(min_length=2, max_length=20)
     diameter: Dim
+    bend_radius: Dim | None = Field(
+        default=None, description="Tangent arc radius at every interior XYZ corner"
+    )
+    wall: Dim | None = Field(default=None, description="Tube wall, omit for solid")
 
 
 class FeaturePart(Design):
@@ -217,7 +243,8 @@ class FeaturePart(Design):
     sheet: DrawingProfile = DrawingProfile()
     features: list[
         Annotated[
-            Extrude | Drill | Turn | Finish | Loft | Sweep, Field(discriminator="op")
+            Extrude | Drill | Turn | Finish | Loft | Sweep | Shell,
+            Field(discriminator="op"),
         ]
     ] = Field(min_length=1, max_length=40)
 
@@ -251,6 +278,15 @@ def validate_features(s):
             )
         if isinstance(f, Sweep):
             check(
+                f.wall is None or 2 * f.wall < f.diameter,
+                "Tube wall must be smaller than radius",
+            )
+            if f.bend_radius is not None:
+                check(
+                    len(f.path) > 2 and 2 * f.bend_radius > f.diameter,
+                    "Bend needs a corner and radius larger than profile radius",
+                )
+            check(
                 all(math.dist(a, b) > 0.01 for a, b in zip(f.path, f.path[1:])),
                 "Repeated sweep point",
             )
@@ -269,7 +305,7 @@ def validate_features(s):
             else:
                 total += a.count if a else 1
         else:
-            total += 1
+            total += f.copies if isinstance(f, Loft) else 1
         check(total <= 128, "Too many instances")
         if isinstance(f, Turn):
             check(all(r >= 0 for x, r in f.points), "Negative radius")
@@ -291,7 +327,64 @@ def validate_features(s):
                 )
 
 
-families = {"feature_part": FeaturePart, "hub_flange": Flange, "mounting_plate": Plate}
+class Component(Model):
+    id: str = Field(pattern=ID)
+    part_id: str = Field(pattern=ID)
+    hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    origin: Position
+    rotation: list[Angle] = Field(
+        default=[0, 0, 0],
+        min_length=3,
+        max_length=3,
+        description="Extrinsic X, Y, Z angles in degrees, applied before translation",
+    )
+    color: str = Field(default="#6395b8", pattern=r"^#[0-9A-Fa-f]{6}$")
+    explode: Position = Field(
+        default=[0, 0, 0], description="Preview displacement in global mm"
+    )
+
+
+Side = Literal["+X", "-X", "+Y", "-Y", "+Z", "-Z"]
+
+
+class Mate(Model):
+    parent: str = Field(pattern=ID)
+    child: str = Field(pattern=ID)
+    parent_face: Side
+    child_face: Side
+    gap_mm: float = Field(default=0, ge=0, le=2000)
+    twist_deg: Angle = 0
+
+
+class Motion(Model):
+    component: str = Field(pattern=ID)
+    travel: Position
+    axis: Literal["X", "Y", "Z"] = "Z"
+    pivot: Position = Field(default=[0, 0, 0])
+    angle_deg: Angle = 0
+
+
+class Assembly(Model):
+    schema_version: Literal["1.0"]
+    family: Literal["assembly"]
+    units: Literal["mm"]
+    part_id: str = Field(pattern=ID)
+    revision: str = Field(pattern="^[A-Z]{1,3}$")
+    title: str = Field(pattern=r"^[A-Za-z0-9 ()+./_-]{1,32}$")
+    components: list[Component] = Field(min_length=2, max_length=24)
+    minimum_gap_mm: float = Field(default=0, ge=0, le=2000)
+    mates: list[Mate] = Field(
+        default_factory=list, max_length=23, exclude_if=lambda v: not v
+    )
+    motion: Motion | None = Field(default=None, exclude_if=lambda v: v is None)
+
+
+families = {
+    "feature_part": FeaturePart,
+    "hub_flange": Flange,
+    "mounting_plate": Plate,
+    "assembly": Assembly,
+}
 
 
 def describe_part(family: str):
@@ -309,6 +402,23 @@ def parse(spec):
     if not cls:
         raise Issue("UNSUPPORTED_FEATURE", supported=list(families))
     s = cls.model_validate(spec)
+    if isinstance(s, Assembly):
+        ids = {part.id for part in s.components}
+        if len(ids) != len(s.components) or s.part_id in ids:
+            raise Issue(
+                "INPUT_REQUIRED", detail="Unique component and assembly IDs required"
+            )
+        children = set()
+        for m in s.mates:
+            if m.child in children or m.parent not in ids or m.child not in ids:
+                raise Issue("INVALID_MATE", child=m.child)
+            children.add(m.child)
+        if s.motion and (
+            s.motion.component not in ids
+            or not (any(s.motion.travel) or s.motion.angle_deg)
+        ):
+            raise Issue("INVALID_MOTION")
+        return s
     if isinstance(s, FeaturePart):
         validate_features(s)
         return s
@@ -318,7 +428,7 @@ def parse(spec):
 
 
 def reference(s):
-    if isinstance(s, (FeaturePart, ImportedPart)):
+    if isinstance(s, (FeaturePart, ImportedPart, Assembly)):
         return {}
     b, p = s.base, s.pattern
     d, n, t = p.diameter, p.count, b.thickness

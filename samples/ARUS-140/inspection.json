@@ -1,0 +1,975 @@
+{
+  "kernel": "7.9.3.1.1",
+  "cadquery": "2.8.0",
+  "solid_count": 19,
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "mesh_closed": true,
+  "checks": {
+    "step_round_trip": true,
+    "component_ids": true,
+    "pairs_checked": 171,
+    "minimum_gap_mm": 0.0,
+    "placement_tolerance_mm": 0.01,
+    "volume_relative_tolerance": 1e-05,
+    "glb_bounds_tolerance_mm": 0.05
+  },
+  "size_mm": [
+    140.0,
+    140.0,
+    42.4
+  ],
+  "measured_mm": [
+    140.0,
+    140.0,
+    42.4
+  ],
+  "volume_mm3": 215805.56099604315,
+  "clearance_mm": {
+    "BACK/BEZEL": 28.0,
+    "BACK/IMPELLER": 4.0,
+    "BACK/DUCT": 0.0,
+    "BACK/MOTOR": 0.0,
+    "BACK/TRIM": 30.0,
+    "BACK/CAP": 30.0,
+    "BACK/POST1": 0.0,
+    "BACK/POST2": 0.0,
+    "BACK/POST3": 0.0,
+    "BACK/POST4": 0.0,
+    "BACK/SEAT1": 32.0,
+    "BACK/SEAT2": 32.0,
+    "BACK/SEAT3": 32.0,
+    "BACK/SEAT4": 32.0,
+    "BACK/SCREW1": 0.3499999999999944,
+    "BACK/SCREW2": 0.3499999999999944,
+    "BACK/SCREW3": 0.3499999999999944,
+    "BACK/SCREW4": 0.3499999999999944,
+    "BEZEL/IMPELLER": 7.582930810087982,
+    "BEZEL/DUCT": 0.0,
+    "BEZEL/MOTOR": 46.02977297358743,
+    "BEZEL/TRIM": 43.699999999999996,
+    "BEZEL/CAP": 48.3,
+    "BEZEL/POST1": 0.0,
+    "BEZEL/POST2": 0.0,
+    "BEZEL/POST3": 0.0,
+    "BEZEL/POST4": 0.0,
+    "BEZEL/SEAT1": 0.0,
+    "BEZEL/SEAT2": 0.0,
+    "BEZEL/SEAT3": 0.0,
+    "BEZEL/SEAT4": 0.0,
+    "BEZEL/SCREW1": 0.3499999999999934,
+    "BEZEL/SCREW2": 0.3499999999999934,
+    "BEZEL/SCREW3": 0.3499999999999934,
+    "BEZEL/SCREW4": 0.3499999999999934,
+    "IMPELLER/DUCT": 2.1999999808841224,
+    "IMPELLER/MOTOR": 0.39999999999999986,
+    "IMPELLER/TRIM": 0.0,
+    "IMPELLER/CAP": 0.0,
+    "IMPELLER/POST1": 12.524386616735969,
+    "IMPELLER/POST2": 12.524386598770656,
+    "IMPELLER/POST3": 11.823231115509207,
+    "IMPELLER/POST4": 11.943940579378832,
+    "IMPELLER/SEAT1": 18.567738713337665,
+    "IMPELLER/SEAT2": 17.918909037643317,
+    "IMPELLER/SEAT3": 16.664427511421138,
+    "IMPELLER/SEAT4": 16.868707259387186,
+    "IMPELLER/SCREW1": 17.024386616735967,
+    "IMPELLER/SCREW2": 17.024386598770654,
+    "IMPELLER/SCREW3": 17.024386617654642,
+    "IMPELLER/SCREW4": 17.024386616116757,
+    "DUCT/MOTOR": 45.699999999999996,
+    "DUCT/TRIM": 43.71144015014834,
+    "DUCT/CAP": 48.31035085776132,
+    "DUCT/POST1": 5.024386617639504,
+    "DUCT/POST2": 5.024386617639504,
+    "DUCT/POST3": 5.024386617639504,
+    "DUCT/POST4": 5.024386617639504,
+    "DUCT/SEAT1": 7.440962802461365,
+    "DUCT/SEAT2": 7.440962802461369,
+    "DUCT/SEAT3": 7.440962802461365,
+    "DUCT/SEAT4": 7.440962802461365,
+    "DUCT/SCREW1": 9.900014640568147,
+    "DUCT/SCREW2": 9.900014640568152,
+    "DUCT/SCREW3": 9.900014640568152,
+    "DUCT/SCREW4": 9.900014640568147,
+    "MOTOR/TRIM": 5.0,
+    "MOTOR/CAP": 0.0,
+    "MOTOR/POST1": 54.52438661763951,
+    "MOTOR/POST2": 54.52438661763951,
+    "MOTOR/POST3": 54.52438661763951,
+    "MOTOR/POST4": 54.52438661763951,
+    "MOTOR/SEAT1": 56.5776652273132,
+    "MOTOR/SEAT2": 56.577665227313204,
+    "MOTOR/SEAT3": 56.5776652273132,
+    "MOTOR/SEAT4": 56.577665227313204,
+    "MOTOR/SCREW1": 58.9043679622299,
+    "MOTOR/SCREW2": 58.9043679622299,
+    "MOTOR/SCREW3": 58.9043679622299,
+    "MOTOR/SCREW4": 58.90436796222989,
+    "TRIM/CAP": 0.09999999999999892,
+    "TRIM/POST1": 52.53390514286244,
+    "TRIM/POST2": 52.533905142862444,
+    "TRIM/POST3": 52.53390514286244,
+    "TRIM/POST4": 52.53390514286243,
+    "TRIM/SEAT1": 53.82355112869614,
+    "TRIM/SEAT2": 53.82355112869614,
+    "TRIM/SEAT3": 53.82355112869614,
+    "TRIM/SEAT4": 53.82355112869613,
+    "TRIM/SCREW1": 56.03380246386298,
+    "TRIM/SCREW2": 56.03380246386298,
+    "TRIM/SCREW3": 56.03380246386298,
+    "TRIM/SCREW4": 56.033802463862976,
+    "CAP/POST1": 57.133138776383994,
+    "CAP/POST2": 57.133138776383994,
+    "CAP/POST3": 57.13313877638399,
+    "CAP/POST4": 57.13313877638399,
+    "CAP/SEAT1": 58.39630992610449,
+    "CAP/SEAT2": 58.39630992610449,
+    "CAP/SEAT3": 58.3963099261045,
+    "CAP/SEAT4": 58.39630992610449,
+    "CAP/SCREW1": 60.58911928260306,
+    "CAP/SCREW2": 60.58911928260306,
+    "CAP/SCREW3": 60.58911928260306,
+    "CAP/SCREW4": 60.58911928260305,
+    "POST1/POST2": 98.0,
+    "POST1/POST3": 98.0,
+    "POST1/POST4": 146.04877323527901,
+    "POST1/SEAT1": 4.0,
+    "POST1/SEAT2": 99.33057182962354,
+    "POST1/SEAT3": 99.33057182962354,
+    "POST1/SEAT4": 147.35307460863567,
+    "POST1/SCREW1": 0.3999999999999965,
+    "POST1/SCREW2": 101.53324578678652,
+    "POST1/SCREW3": 101.53324578678652,
+    "POST1/SCREW4": 149.53921165209428,
+    "POST2/POST3": 146.04877323527901,
+    "POST2/POST4": 98.0,
+    "POST2/SEAT1": 99.33057182962354,
+    "POST2/SEAT2": 4.0,
+    "POST2/SEAT3": 147.35307460863567,
+    "POST2/SEAT4": 99.33057182962354,
+    "POST2/SCREW1": 101.53324578678652,
+    "POST2/SCREW2": 0.3999999999999965,
+    "POST2/SCREW3": 149.53921165209428,
+    "POST2/SCREW4": 101.53324578678652,
+    "POST3/POST4": 98.0,
+    "POST3/SEAT1": 99.33057182962354,
+    "POST3/SEAT2": 147.35307460863567,
+    "POST3/SEAT3": 4.0,
+    "POST3/SEAT4": 99.33057182962354,
+    "POST3/SCREW1": 101.53324578678652,
+    "POST3/SCREW2": 149.53921165209428,
+    "POST3/SCREW3": 0.3999999999999965,
+    "POST3/SCREW4": 101.53324578678652,
+    "POST4/SEAT1": 147.35307460863567,
+    "POST4/SEAT2": 99.33057182962354,
+    "POST4/SEAT3": 99.33057182962354,
+    "POST4/SEAT4": 4.0,
+    "POST4/SCREW1": 149.53921165209428,
+    "POST4/SCREW2": 101.53324578678652,
+    "POST4/SCREW3": 101.53324578678652,
+    "POST4/SCREW4": 0.3999999999999965,
+    "SEAT1/SEAT2": 100.5,
+    "SEAT1/SEAT3": 100.5,
+    "SEAT1/SEAT4": 148.54877323527901,
+    "SEAT1/SCREW1": 0.0,
+    "SEAT1/SCREW2": 102.65,
+    "SEAT1/SCREW3": 102.65,
+    "SEAT1/SCREW4": 150.69877323527902,
+    "SEAT2/SEAT3": 148.54877323527901,
+    "SEAT2/SEAT4": 100.5,
+    "SEAT2/SCREW1": 102.65,
+    "SEAT2/SCREW2": 0.0,
+    "SEAT2/SCREW3": 150.69877323527902,
+    "SEAT2/SCREW4": 102.65,
+    "SEAT3/SEAT4": 100.5,
+    "SEAT3/SCREW1": 102.65,
+    "SEAT3/SCREW2": 150.69877323527902,
+    "SEAT3/SCREW3": 0.0,
+    "SEAT3/SCREW4": 102.65,
+    "SEAT4/SCREW1": 150.69877323527902,
+    "SEAT4/SCREW2": 102.65,
+    "SEAT4/SCREW3": 102.65,
+    "SEAT4/SCREW4": 0.0,
+    "SCREW1/SCREW2": 104.8,
+    "SCREW1/SCREW3": 104.8,
+    "SCREW1/SCREW4": 152.84877323527903,
+    "SCREW2/SCREW3": 152.84877323527903,
+    "SCREW2/SCREW4": 104.8,
+    "SCREW3/SCREW4": 104.8
+  },
+  "centers_mm": [
+    [
+      7.836992579725253e-13,
+      1.135278658375566e-12,
+      2.8833572475862614
+    ],
+    [
+      2.6825213984334134e-12,
+      -4.957299788266552e-13,
+      37.314716768963805
+    ],
+    [
+      -3.919819136458699e-07,
+      6.826649209396257e-07,
+      24.19668431080913
+    ],
+    [
+      -3.6058682605269384e-12,
+      -2.777543037107578e-14,
+      20.000000000000075
+    ],
+    [
+      2.4391053540312793e-14,
+      -2.65001250164935e-16,
+      17.626105704891113
+    ],
+    [
+      -1.062542864285149e-12,
+      -2.168969865710693e-15,
+      35.58853723635119
+    ],
+    [
+      8.355605314438589e-10,
+      3.819904969398412e-08,
+      36.40407430388096
+    ],
+    [
+      -58.000000000000085,
+      -58.0,
+      19.99999999999998
+    ],
+    [
+      -58.000000000000085,
+      58.0,
+      19.99999999999998
+    ],
+    [
+      57.999999999999915,
+      -58.0,
+      19.999999999999986
+    ],
+    [
+      57.999999999999915,
+      58.0,
+      19.999999999999986
+    ],
+    [
+      -58.00000000000007,
+      -58.0,
+      39.41237667997536
+    ],
+    [
+      -58.00000000000007,
+      58.0,
+      39.41237667997536
+    ],
+    [
+      57.99999999999993,
+      -58.0,
+      39.41237667997536
+    ],
+    [
+      57.99999999999993,
+      58.0,
+      39.41237667997536
+    ],
+    [
+      -58.0,
+      -58.0,
+      24.039366313626612
+    ],
+    [
+      -58.0,
+      58.0,
+      24.039366313626612
+    ],
+    [
+      58.0,
+      -58.00000000000001,
+      24.039366313626612
+    ],
+    [
+      58.0,
+      57.99999999999999,
+      24.039366313626612
+    ]
+  ],
+  "components": [
+    {
+      "id": "BACK",
+      "part_id": "BACK",
+      "revision": "A",
+      "color": "#374550",
+      "explode": [
+        0.0,
+        0.0,
+        -51.0
+      ],
+      "volume_mm3": 51551.88719043213,
+      "center_mm": [
+        7.836992579725253e-13,
+        1.135278658375566e-12,
+        2.8833572475862614
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "BEZEL",
+      "part_id": "BEZEL",
+      "revision": "A",
+      "color": "#344657",
+      "explode": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "volume_mm3": 41008.263454522814,
+      "center_mm": [
+        2.6825213984334134e-12,
+        -4.957299788266552e-13,
+        37.314716768963805
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "IMPELLER",
+      "part_id": "IMPELLER",
+      "revision": "A",
+      "color": "#12a7a1",
+      "explode": [
+        0.0,
+        0.0,
+        9.0
+      ],
+      "volume_mm3": 32168.05657992516,
+      "center_mm": [
+        -3.919819136458699e-07,
+        6.826649209396257e-07,
+        24.19668431080913
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "DUCT",
+      "part_id": "DUCT",
+      "revision": "A",
+      "color": "#293743",
+      "explode": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "volume_mm3": 37256.84680689103,
+      "center_mm": [
+        -3.6058682605269384e-12,
+        -2.777543037107578e-14,
+        20.000000000000075
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "MOTOR",
+      "part_id": "MOTOR",
+      "revision": "A",
+      "color": "#acb8bc",
+      "explode": [
+        0.0,
+        0.0,
+        -32.0
+      ],
+      "volume_mm3": 26381.291830664188,
+      "center_mm": [
+        2.4391053540312793e-14,
+        -2.65001250164935e-16,
+        17.626105704891113
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "TRIM",
+      "part_id": "TRIM",
+      "revision": "A",
+      "color": "#ff932e",
+      "explode": [
+        0.0,
+        0.0,
+        23.0
+      ],
+      "volume_mm3": 603.2381493669873,
+      "center_mm": [
+        -1.062542864285149e-12,
+        -2.168969865710693e-15,
+        35.58853723635119
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "CAP",
+      "part_id": "CAP",
+      "revision": "A",
+      "color": "#435465",
+      "explode": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "volume_mm3": 2050.3963388403017,
+      "center_mm": [
+        8.355605314438589e-10,
+        3.819904969398412e-08,
+        36.40407430388096
+      ],
+      "placement": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "POST1",
+      "part_id": "POST",
+      "revision": "A",
+      "color": "#596675",
+      "explode": [
+        0.0,
+        0.0,
+        -23.0
+      ],
+      "volume_mm3": 4510.761563877599,
+      "center_mm": [
+        -58.000000000000085,
+        -58.0,
+        19.99999999999998
+      ],
+      "placement": [
+        [
+          -58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "POST2",
+      "part_id": "POST",
+      "revision": "A",
+      "color": "#596675",
+      "explode": [
+        0.0,
+        0.0,
+        -23.0
+      ],
+      "volume_mm3": 4510.761563877599,
+      "center_mm": [
+        -58.000000000000085,
+        58.0,
+        19.99999999999998
+      ],
+      "placement": [
+        [
+          -58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "POST3",
+      "part_id": "POST",
+      "revision": "A",
+      "color": "#596675",
+      "explode": [
+        0.0,
+        0.0,
+        -23.0
+      ],
+      "volume_mm3": 4510.761563877599,
+      "center_mm": [
+        57.999999999999915,
+        -58.0,
+        19.999999999999986
+      ],
+      "placement": [
+        [
+          58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "POST4",
+      "part_id": "POST",
+      "revision": "A",
+      "color": "#596675",
+      "explode": [
+        0.0,
+        0.0,
+        -23.0
+      ],
+      "volume_mm3": 4510.761563877599,
+      "center_mm": [
+        57.999999999999915,
+        58.0,
+        19.999999999999986
+      ],
+      "placement": [
+        [
+          58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SEAT1",
+      "part_id": "SEAT",
+      "revision": "A",
+      "color": "#ff9027",
+      "explode": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "volume_mm3": 355.4310225476841,
+      "center_mm": [
+        -58.00000000000007,
+        -58.0,
+        39.41237667997536
+      ],
+      "placement": [
+        [
+          -58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SEAT2",
+      "part_id": "SEAT",
+      "revision": "A",
+      "color": "#ff9027",
+      "explode": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "volume_mm3": 355.4310225476841,
+      "center_mm": [
+        -58.00000000000007,
+        58.0,
+        39.41237667997536
+      ],
+      "placement": [
+        [
+          -58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SEAT3",
+      "part_id": "SEAT",
+      "revision": "A",
+      "color": "#ff9027",
+      "explode": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "volume_mm3": 355.4310225476841,
+      "center_mm": [
+        57.99999999999993,
+        -58.0,
+        39.41237667997536
+      ],
+      "placement": [
+        [
+          58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SEAT4",
+      "part_id": "SEAT",
+      "revision": "A",
+      "color": "#ff9027",
+      "explode": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "volume_mm3": 355.4310225476841,
+      "center_mm": [
+        57.99999999999993,
+        58.0,
+        39.41237667997536
+      ],
+      "placement": [
+        [
+          58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SCREW1",
+      "part_id": "SCREW",
+      "revision": "A",
+      "color": "#b6c3cb",
+      "explode": [
+        0.0,
+        0.0,
+        64.0
+      ],
+      "volume_mm3": 1330.2025749248512,
+      "center_mm": [
+        -58.0,
+        -58.0,
+        24.039366313626612
+      ],
+      "placement": [
+        [
+          -58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SCREW2",
+      "part_id": "SCREW",
+      "revision": "A",
+      "color": "#b6c3cb",
+      "explode": [
+        0.0,
+        0.0,
+        64.0
+      ],
+      "volume_mm3": 1330.2025749248512,
+      "center_mm": [
+        -58.0,
+        58.0,
+        24.039366313626612
+      ],
+      "placement": [
+        [
+          -58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SCREW3",
+      "part_id": "SCREW",
+      "revision": "A",
+      "color": "#b6c3cb",
+      "explode": [
+        0.0,
+        0.0,
+        64.0
+      ],
+      "volume_mm3": 1330.2025749248512,
+      "center_mm": [
+        58.0,
+        -58.00000000000001,
+        24.039366313626612
+      ],
+      "placement": [
+        [
+          58.0,
+          -58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    },
+    {
+      "id": "SCREW4",
+      "part_id": "SCREW",
+      "revision": "A",
+      "color": "#b6c3cb",
+      "explode": [
+        0.0,
+        0.0,
+        64.0
+      ],
+      "volume_mm3": 1330.2025749248512,
+      "center_mm": [
+        58.0,
+        57.99999999999999,
+        24.039366313626612
+      ],
+      "placement": [
+        [
+          58.0,
+          58.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "motion": null
+    }
+  ],
+  "motion": null,
+  "mates": [],
+  "bom": [
+    {
+      "item": 1,
+      "part_id": "BACK",
+      "revision": "A",
+      "step_sha256": "69aff2ab835898fdbe410aaf56b1bba8cd441cf6d71b948c19b8c1515856b988",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "BACK",
+      "hash": "69aff2ab835898fdbe410aaf56b1bba8cd441cf6d71b948c19b8c1515856b988"
+    },
+    {
+      "item": 2,
+      "part_id": "BEZEL",
+      "revision": "A",
+      "step_sha256": "b600b20ae1d285b26f60c182743e4a9839eb1be282a4bda59496ea83bec9a03d",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "BEZEL",
+      "hash": "b600b20ae1d285b26f60c182743e4a9839eb1be282a4bda59496ea83bec9a03d"
+    },
+    {
+      "item": 3,
+      "part_id": "IMPELLER",
+      "revision": "A",
+      "step_sha256": "afff407b1c2e3af4a7fb02bb07de1af3005c3f7be50f71a5704c33f9073b905b",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "IMPELLER",
+      "hash": "afff407b1c2e3af4a7fb02bb07de1af3005c3f7be50f71a5704c33f9073b905b"
+    },
+    {
+      "item": 4,
+      "part_id": "DUCT",
+      "revision": "A",
+      "step_sha256": "611d90340797c7c235d86e6e6afb9aca862e7fea03f00b1e9984dfd1424b2fa8",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "DUCT",
+      "hash": "611d90340797c7c235d86e6e6afb9aca862e7fea03f00b1e9984dfd1424b2fa8"
+    },
+    {
+      "item": 5,
+      "part_id": "MOTOR",
+      "revision": "A",
+      "step_sha256": "38fff005a852b18ae5c7f07550cb6f5e9b57eb82c2589c8da0e44f3214a5c7a3",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "MOTOR",
+      "hash": "38fff005a852b18ae5c7f07550cb6f5e9b57eb82c2589c8da0e44f3214a5c7a3"
+    },
+    {
+      "item": 6,
+      "part_id": "TRIM",
+      "revision": "A",
+      "step_sha256": "eb5f466c28a2e47e3dd4fa491e3bd39f491f9eb0fe8a1c09f87776e5d43de25b",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "TRIM",
+      "hash": "eb5f466c28a2e47e3dd4fa491e3bd39f491f9eb0fe8a1c09f87776e5d43de25b"
+    },
+    {
+      "item": 7,
+      "part_id": "CAP",
+      "revision": "A",
+      "step_sha256": "65e2b695995c16c7c9f5f1e58ac069d62ba5fc47e55ef0ae97739105be01f826",
+      "mass_kg": null,
+      "qty": 1,
+      "instances": "CAP",
+      "hash": "65e2b695995c16c7c9f5f1e58ac069d62ba5fc47e55ef0ae97739105be01f826"
+    },
+    {
+      "item": 8,
+      "part_id": "POST",
+      "revision": "A",
+      "step_sha256": "42bbe4280641f0509e8e4aa3f306cb3add3a13c2cf61e4c0571fbe16acc4697f",
+      "mass_kg": null,
+      "qty": 4,
+      "instances": "POST1 POST2 POST3 POST4",
+      "hash": "42bbe4280641f0509e8e4aa3f306cb3add3a13c2cf61e4c0571fbe16acc4697f"
+    },
+    {
+      "item": 9,
+      "part_id": "SEAT",
+      "revision": "A",
+      "step_sha256": "82d2c05fc652602e9662e21bd0126fce29900bd49f16e8ab8f8a6ca8cd26ce70",
+      "mass_kg": null,
+      "qty": 4,
+      "instances": "SEAT1 SEAT2 SEAT3 SEAT4",
+      "hash": "82d2c05fc652602e9662e21bd0126fce29900bd49f16e8ab8f8a6ca8cd26ce70"
+    },
+    {
+      "item": 10,
+      "part_id": "SCREW",
+      "revision": "A",
+      "step_sha256": "39cf4be6986a9108d12e651d1855228870d159cb8ed7b29706482d8343496190",
+      "mass_kg": null,
+      "qty": 4,
+      "instances": "SCREW1 SCREW2 SCREW3 SCREW4",
+      "hash": "39cf4be6986a9108d12e651d1855228870d159cb8ed7b29706482d8343496190"
+    }
+  ],
+  "mass_kg": null,
+  "issues": []
+}

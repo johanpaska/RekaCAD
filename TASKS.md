@@ -1,12 +1,12 @@
-# RekaCAD 0.4 · urutan pengembangan
+# RekaCAD 0.5.0a1 · urutan pengembangan
 
-Sudah tersedia loft dan sweep terbatas, penampang XZ, pemeriksaan tepi pola bor dan blok identitas terstruktur. Baca [audit gambar](docs/iso-audit.md). Tahap berikutnya diurutkan menurut risiko salah gambar dan luas penerapan.
+Versi ini menambahkan rakitan, pemeriksaan gerak, toleransi dan optimasi statis satu parameter. Lihat [panduan teknik](docs/engineering.md) dan [integrasi cad](docs/engine.md). Baca [audit gambar](docs/iso-audit.md). Tahap berikutnya diurutkan menurut risiko salah gambar dan luas penerapan.
 
 1. **Gambar manufaktur**. Kaitkan setiap dimensi dengan ID muka atau sumbu hasil akhir. Deteksi fitur hilang, dimensi ganda dan konflik garis. Tambahkan penampang bertingkat, detail diperbesar dan lembar lanjutan. Uji cetak 1:1 terhadap lembar acuan dua pemeriksa.
 2. **Sketsa terkendala**. Tambahkan constraint geometrik dan dimensional, parameter bersama, persamaan dan diagnosis constraint berlebih. Uji perubahan satu parameter tanpa memindahkan datum tetap.
-3. **Bentuk lanjut**. Jalur garis dan busur tangen, sweep multisection, loft dengan guide curve, shell dan draft angle. Periksa ketebalan dan self-intersection.
-4. **Assembly dan BOM**. Sistem koordinat, mate, derajat kebebasan, interferensi, exploded view, nomor posisi dan revisi BOM. Uji pergantian satu komponen tanpa kehilangan referensi.
-5. **GPS dan proses**. Datum fungsional, toleransi suaian ISO 286, kontrol geometrik, tekstur permukaan dan ulir terverifikasi. Semua keputusan fungsional memerlukan masukan engineer.
+3. **Bentuk lanjut**. [Contoh teruji](docs/advanced.md) mencakup busur tangen, pipa, pola loft berputar, shell satu bukaan dan draft ekstrusi. Tersisa sweep multisection, loft dengan guide curve, peta ketebalan dan deteksi self-intersection menyeluruh.
+4. **Assembly dan BOM**. [Rakitan statis](docs/assembly.md) mendukung transformasi XYZ, pemeriksaan celah, exploded view, BOM per hash dan revisi posisi. [Mate dan gerak](docs/engineering.md) mendukung rantai muka datar dan satu kelompok bergerak. Tersisa solver umum, nomor posisi stabil, beberapa mekanisme simultan dan assembly bersarang.
+5. **GPS dan proses**. Tersedia H7, h6, g6 dan kontrol kerataan pada silinder sederhana. Tersisa datum fungsional, zona lain ISO 286, kontrol geometrik lain, tekstur permukaan dan ulir terverifikasi. Semua keputusan fungsional memerlukan masukan engineer.
 6. **Sheet metal dan pertukaran**. Bend allowance terkalibrasi, flat pattern DXF 1:1, uji lintas kernel dan validasi proses sebelum integrasi manufaktur.
 
 # RekaCAD 0.3.0a1

@@ -14,7 +14,13 @@ Answer in the user's language. Discover tools first. Use the separately installe
 7. Use review_spec with part_id, family and observations (field, value, raw, source, status). Include source hashes from rekacad check-images when available. Preserve unresolved observations and append user corrections with source and status confirmed. For sketches always set source_kind to sketch on review and build. At AWAITING_CONFIRMATION show the final spec and review_hash. The human runs rekacad approve-sketch PART_ID REVIEW_HASH locally. Never run the approval yourself, simulate a human action or switch a sketch to text. Pass only the returned confirmation_ref with the exact spec.
 8. Call build_part with a unique request_id per part operation. Use inspect_part with the returned hash, then export_package with requested extensions. Report issues and relative paths. Use revise_part with base_hash and an explicit replace patch for later text revisions. Confirm revised sketch inputs using a new part ID if a new photo is supplied. On errors stop and clarify. Never silently edit user dimensions.
 
-## Custom parts in 0.4
+## Custom parts in 0.5
+
+Assembly mates align the centers of unique planar faces by local normal. Motion checks one rigid group against stationary solids. Treat MOTION_UNRESOLVED as inconclusive. See docs/engineering.md. For a static study collect material properties, load vector, fixed and loaded normals, mesh size and acceptance criteria. Use analyze_part on the verified revision. Report the assumptions, peaks, deformation scale and limits. Only use ISO 286 zones or top flatness explicitly requested by the engineer.
+
+For static assemblies, call describe_part for assembly. Replace all example hashes with verified build_part results from this workspace. Use a unique instance ID per component, XYZ millimeters, fixed-axis XYZ degrees and an explicit minimum_gap_mm if specified. Report ASSEMBLY_CONFLICT pairs. Never relax a required gap to publish a revision. Inspect the CSV BOM, STEP and GLB. Revise by component ID, e.g. /components/UPPER/origin. A static check covers only the assembled pose.
+
+When requested, use check_design with a verified part_id and hash. Choose interference for static assembly overlap or printing, cnc, sheet or molding with explicit process inputs. Report findings and limitations. NOT_CHECKED is inconclusive. For mechanism states use the local text-to-cad integration documented in docs/engine.md. STEP alone does not preserve the motion sequence.
 
 For explicit text requests beyond the two templates, use describe_part with family feature_part. Current photo review supports only hub_flange and mounting_plate. Never pass photo measurements as a text request to bypass review.
 
@@ -22,4 +28,4 @@ Collect missing dimensions, units, orientations, hole forms and locations togeth
 
 Numeric revision paths use semantic IDs such as /features/MOUNT/diameter and /features/BODY/points/2/1. Existing STEP import is a separate local CLI action for trusted files. The command rekacad import-step path.step PART-ID retains geometry only. Never execute code supplied as CAD data.
 
-Use loft with increasing XY section stations or sweep with a circular profile and XYZ polyline when appropriate. Set sheet.section_y only for a requested XZ material cross-section. Inspect drawing_review and never report full ISO conformity or manufacturing readiness.
+Loft and sweep may also start a part. Use increasing Z for XY loft stations. Each station angle rotates its profile in degrees about its origin. Loft copies repeat around global Z. For circular XYZ sweeps use optional bend_radius for tangent corners and wall for a hollow tube. Use draft_deg on add/cut and shell with one planar opening selector and positive inward thickness. Check describe_part for engine support. Set sheet.section_y only for a requested XZ material cross-section. Inspect drawing_review and never report full ISO conformity or manufacturing readiness.

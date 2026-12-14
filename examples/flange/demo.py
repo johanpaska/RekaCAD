@@ -1,6 +1,11 @@
 """RekaCAD feasibility specimen RC-001. Run in this folder."""
-import math, json, cadquery as cq, trimesh, plotly.graph_objects as go
-from pathlib import Path
+import json
+import math
+
+import cadquery as cq
+import plotly.graph_objects as go
+import trimesh
+
 part=(cq.Workplane('XY').circle(75).extrude(16)
       .faces('>Z').workplane().circle(40).extrude(12)
       .faces('>Z').workplane().hole(50)

@@ -4,10 +4,29 @@ import math
 
 import cadquery as cq
 
-from .design import Circle, Drill, Finish, Grid, Issue, Loft, Rect, Slot, Sweep, Turn
+from .design import (
+    Circle,
+    Drill,
+    Finish,
+    Grid,
+    Issue,
+    Loft,
+    Rect,
+    Shell,
+    Slot,
+    Sweep,
+    Turn,
+)
 
 
 def instances(f):
+    if isinstance(f, Loft):
+        for i in range(f.copies):
+            yield 0, 0, 360 * i / f.copies
+        return
+    if isinstance(f, (Sweep, Turn)):
+        yield 0, 0, 0
+        return
     a = f.pattern
     if not a:
         yield 0, 0, 0
@@ -22,25 +41,49 @@ def instances(f):
             yield a.radius * math.cos(rad), a.radius * math.sin(rad), deg
 
 
+def sweep_path(f, points):
+    if f.bend_radius is None:
+        return cq.Wire.makePolygon(points)
+    edges = []
+    last = points[0]
+    for i, (a, b, c) in enumerate(zip(points, points[1:], points[2:]), 1):
+        incoming = (b - a).normalized()
+        outgoing = (c - b).normalized()
+        angle = incoming.getAngle(outgoing)
+        trim = f.bend_radius * math.tan(angle / 2)
+        if angle < 1e-6 or trim >= min((b - last).Length, (c - b).Length) - 1e-6:
+            raise Issue("INVALID_BEND", feature=f.id, corner=i)
+        start, end = b - incoming * trim, b + outgoing * trim
+        edges.append(cq.Edge.makeLine(last, start))
+        edges.append(cq.Edge.makeTangentArc(start, incoming, end))
+        last = end
+    edges.append(cq.Edge.makeLine(last, points[-1]))
+    return cq.Wire.assembleEdges(edges)
+
+
 def solid(f, dx=0, dy=0, angle=0):
     if isinstance(f, Loft):
         wires = [
-            profile_wire(cq.Workplane("XY", origin=tuple(st.origin)), st.profile)
+            profile_wire(
+                cq.Workplane("XY", origin=tuple(st.origin)).transformed(
+                    rotate=(0, 0, st.angle)
+                ),
+                st.profile,
+            )
             .wire()
             .val()
             for st in f.stations
         ]
-        return cq.Solid.makeLoft(wires, ruled=f.ruled)
+        tool = cq.Solid.makeLoft(wires, ruled=f.ruled)
+        return tool.rotate((0, 0, 0), (0, 0, 1), angle) if angle else tool
     if isinstance(f, Sweep):
         points = [cq.Vector(*p) for p in f.path]
-        spine = cq.Wire.makePolygon(points)
+        spine = sweep_path(f, points)
         plane = cq.Plane(points[0], normal=points[1] - points[0])
-        return (
-            cq.Workplane(plane)
-            .circle(f.diameter / 2)
-            .sweep(spine, transition="right")
-            .val()
-        )
+        section = cq.Workplane(plane).circle(f.diameter / 2)
+        if f.wall:
+            section = section.circle(f.diameter / 2 - f.wall)
+        return section.sweep(spine, transition="right").val()
     if isinstance(f, Turn):
         plane = {"X": "XY", "Y": "YZ", "Z": "ZX"}[f.axis]
         return (
@@ -67,7 +110,7 @@ def solid(f, dx=0, dy=0, angle=0):
             )
             tool = tool.fuse(recess).clean()
         return tool
-    return profile_wire(wp, f.profile).extrude(f.depth).val()
+    return profile_wire(wp, f.profile).extrude(f.depth, taper=f.draft_deg).val()
 
 
 def profile_wire(wp, p):
@@ -89,15 +132,21 @@ def build(s):
         before = shape.Volume() if shape else 0
         try:
             count = 0
-            if isinstance(f, Finish):
+            if isinstance(f, Shell):
+                opening = cq.Workplane(obj=shape).faces(f.opening)
+                if opening.size() != 1 or opening.val().geomType() != "PLANE":
+                    raise Issue("AMBIGUOUS_OPENING", feature=f.id)
+                shape = opening.shell(-f.thickness).val()
+                count = 1
+                if shape.Volume() >= before:
+                    raise Issue("INVALID_SHELL", feature=f.id)
+            elif isinstance(f, Finish):
                 edges = cq.Workplane(obj=shape).edges(f.edges)
                 count = edges.size()
                 shape = getattr(edges, f.op)(f.size).val()
             else:
                 adding = f.op in ("add", "revolve", "loft", "sweep")
-                for offset in (
-                    [(0, 0, 0)] if isinstance(f, (Turn, Sweep, Loft)) else instances(f)
-                ):
+                for offset in instances(f):
                     count += 1
                     tool = solid(f, *offset)
                     if (

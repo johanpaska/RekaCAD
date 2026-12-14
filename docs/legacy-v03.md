@@ -1,8 +1,8 @@
 # RekaCAD 0.3.0a1
 
-[Buka katalog delapan contoh](output/index.html) · [Panduan membuat komponen sendiri](docs/workshop.md) · [Hasil uji 0.3](docs/checks-v03.txt)
+[Buka katalog saat ini](../samples) · [Panduan membuat komponen sendiri](workshop.md) · [Hasil uji 0.3](checks-v03.txt)
 
-RekaCAD mendukung solid dari urutan fitur, impor STEP satu solid, serta templat flange dan pelat. Setiap keluaran berstatus **DRAFT**. Periksa [daftar tugas](TASKS.md), [PRD](PRD.md), [protokol sketsa](docs/sketch.md) dan [hasil verifikasi](docs/verification.md).
+RekaCAD mendukung solid dari urutan fitur, impor STEP satu solid, serta templat flange dan pelat. Setiap keluaran berstatus **DRAFT**. Periksa [daftar tugas](../TASKS.md), [PRD](../PRD.md), [protokol sketsa](sketch.md) dan [hasil verifikasi](verification.md).
 
 ## Mulai di Linux x64 dengan Python 3.14
 

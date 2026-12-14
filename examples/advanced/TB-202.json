@@ -1,0 +1,47 @@
+{
+  "request_id": "first",
+  "spec": {
+    "family": "feature_part",
+    "schema_version": "1.0",
+    "units": "mm",
+    "revision": "A",
+    "part_id": "TB-202",
+    "title": "Pipa transfer 3D",
+    "features": [
+      {
+        "id": "PIPE",
+        "op": "sweep",
+        "diameter": 16,
+        "wall": 2,
+        "bend_radius": 24,
+        "path": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            70
+          ],
+          [
+            110,
+            0,
+            70
+          ],
+          [
+            110,
+            90,
+            70
+          ],
+          [
+            110,
+            90,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+}

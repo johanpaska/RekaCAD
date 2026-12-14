@@ -1,0 +1,16 @@
+{
+  "request_id": "sleeve",
+  "spec": {
+    "part_id": "SL-402",
+    "schema_version": "1.0",
+    "family": "feature_part",
+    "title": "Selongsong presisi",
+    "revision": "A",
+    "units": "mm",
+    "features": [
+      {"id":"SLEEVE","op":"revolve","axis":"Z","origin":[0,0,0],
+       "points":[[0,10],[0,20],[36,20],[36,10]]}
+    ],
+    "sheet": {"size":"A3","section_y":0,"precision":{"bore":"H7","shaft":"g6","flatness_mm":0.02}}
+  }
+}

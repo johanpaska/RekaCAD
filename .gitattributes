@@ -1,0 +1,10 @@
+# Preserve binary drawings and byte-exact engineering exports on checkout.
+*.pdf binary
+*.glb binary
+*.3mf binary
+*.step -text
+*.stp -text
+samples/** -text whitespace=cr-at-eol
+samples/**/*.step binary
+samples/**/preview.html -diff linguist-generated=true
+rekacad/viewer.js text eol=lf

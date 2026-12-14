@@ -201,7 +201,7 @@ class Sheet:
         frame(self, s, round(1 / self.k))
         self.save(s.pattern.count)
 
-    def save(self, min_circles=0):
+    def save(self, min_circles=0, min_dimensions=3):
         self.pdf.save()
         dest = self.path / "drawing.dxf"
         # Retain editable DIMENSION entities but use simple TEXT in anonymous
@@ -230,7 +230,7 @@ class Sheet:
             or read.header["$EXTMAX"][0] < (self.w - 5) / self.k
             or audit.has_fixes
             or read.units != 4
-            or len(read.modelspace().query("DIMENSION")) < 3
+            or len(read.modelspace().query("DIMENSION")) < min_dimensions
             or len(read.modelspace().query("CIRCLE")) < min_circles
         ):
             raise Issue("EXPORT_MISMATCH", check="DXF audit")
